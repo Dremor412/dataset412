@@ -1,0 +1,56 @@
+# Teste le codec mp3c puis compile mp3encode~ / mp3decode~ pour macOS (universel)
+# et Windows (x64). Les paquets Max prêts à l'emploi sont dans les « artifacts »
+# de chaque exécution (onglet Actions > max-mp3).
+name: max-mp3
+
+on:
+  push:
+    paths:
+      - 'max-mp3/**'
+      - '.github/workflows/max-mp3.yml'
+  pull_request:
+    paths:
+      - 'max-mp3/**'
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests du codec
+        working-directory: max-mp3/tests
+        run: |
+          cc -O2 -std=c99 -Wall -Wextra -I../source/core test_mp3c.c ../source/core/mp3c.c -lm -o test_mp3c
+          ./test_mp3c
+
+  build:
+    needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        run: |
+          cmake -S max-mp3 -B max-mp3/build
+          cmake --build max-mp3/build --config Release
+      - name: Assembler le paquet Max (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p pkg/max-mp3
+          cp -R max-mp3/externals max-mp3/help max-mp3/package-info.json max-mp3/README.md pkg/max-mp3/
+          ditto -c -k --sequesterRsrc --keepParent pkg/max-mp3 max-mp3-macos.zip
+      - name: Assembler le paquet Max (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force pkg/max-mp3 | Out-Null
+          Copy-Item -Recurse max-mp3/externals, max-mp3/help, max-mp3/package-info.json, max-mp3/README.md pkg/max-mp3/
+          Compress-Archive -Path pkg/max-mp3 -DestinationPath max-mp3-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: max-mp3-${{ runner.os }}
+          path: max-mp3-*.zip

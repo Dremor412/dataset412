@@ -1,0 +1,11 @@
+{
+	"name": "max-mp3",
+	"displayname": "mp3encode~ / mp3decode~",
+	"version": "1.0.0",
+	"author": "Dremor412",
+	"description": "Real-time MP3-style codec: manipulate the lossy compressed domain (32 subbands x 18 MDCT lines) live.",
+	"max_version_min": "8.0",
+	"os": { "macintosh": { "platform": ["x64", "aarch64"], "min_version": "none" }, "windows": { "platform": ["x64"], "min_version": "none" } },
+	"tags": ["audio", "codec", "mp3", "lossy", "glitch"],
+	"website": "https://github.com/Dremor412/dataset412"
+}
