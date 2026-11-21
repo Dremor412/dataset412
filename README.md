@@ -10,7 +10,7 @@
 
 [**▶ Essayer en ligne**](https://dremor412.github.io/dataset412/) ·
 [Télécharger le studio](mims-studio/MIMS_Studio.html) ·
-[Librairie migen-plus](mi-gen-lib/MIGEN-PLUS.md) · 
+[Librairie migen-plus](mi-gen-lib/MIGEN-PLUS.md) ·
 [mp3encode~ / mp3decode~](max-mp3/README.md) ·
 [Documentation complète](mims-studio/README.md)
 
