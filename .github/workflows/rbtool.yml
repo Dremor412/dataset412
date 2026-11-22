@@ -1,0 +1,31 @@
+name: rbtool
+
+on:
+  push:
+    paths: ["rbtool/**", ".github/workflows/rbtool.yml"]
+  pull_request:
+    paths: ["rbtool/**"]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    defaults:
+      run:
+        working-directory: rbtool/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Tests sans dépendance Python (niveau 0 + ffmpeg)
+        run: python -W ignore -m unittest discover -s . -v
+      - name: Validation croisée ANLZ avec pyrekordbox
+        if: matrix.python == '3.12'
+        run: pip install pyrekordbox && python -W ignore -m unittest test_unitaires.Anlz -v

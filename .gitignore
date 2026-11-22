@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 mims-studio/tests/captures/
 node_modules/
+rbtool/data/
+rbtool/.venv/
+rbtool/bin/
+rbtool/RB Toolkit.app/
