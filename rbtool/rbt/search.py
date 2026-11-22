@@ -5,6 +5,7 @@ l'artiste, le titre, l'album, le label, le genre, le commentaire, le nom
 de fichier ou le chemin. Sans accents, sans casse. Filtres :
 
   manquant        morceaux dont le fichier est introuvable
+  sans:genre  sans:label  sans:cue  playlist:warmup
   hors:rb         fichiers sur le disque absents de Rekordbox
   genre:techno    label:hessle   ext:mp3   bpm:124-128   cdj:risque
   dossier:soulseek  (un morceau du chemin)
@@ -43,7 +44,12 @@ class Searcher(object):
 
     def search(self, query, limit=200):
         words, filters = [], {}
-        for tok in query.split():
+        import shlex
+        try:  # guillemets pour les valeurs à espaces : playlist:"set a"
+            parts = shlex.split(query)
+        except ValueError:
+            parts = query.replace('"', " ").split()
+        for tok in parts:
             if ":" in tok and not tok.startswith("http"):
                 k, v = tok.split(":", 1)
                 filters[k.lower()] = v
@@ -77,6 +83,8 @@ class Searcher(object):
             return False
         if "label" in f and titles.fold(f["label"]) not in titles.fold(t.get("label") or ""):
             return False
+        if "format" in f:
+            f["ext"] = f["format"]
         if "ext" in f and not (t.get("path") or "").lower().endswith("." + f["ext"].lower().lstrip(".")):
             return False
         if "dossier" in f and titles.fold(f["dossier"]) not in titles.fold(t.get("path") or ""):
@@ -89,6 +97,14 @@ class Searcher(object):
             hi = float(m.group(2)) if m.group(2) else lo + 0.999
             if not lo <= t["bpm"] <= hi:
                 return False
+        if f.get("sans") in ("genre", "label", "artist", "artiste") and t.get(
+                {"artiste": "artist"}.get(f["sans"], f["sans"])):
+            return False
+        if f.get("sans") == "cue" and t.get("cues"):
+            return False
+        if "playlist" in f and not any(titles.fold(f["playlist"]) in titles.fold(e.get("playlist") or "")
+                                       for e in t.get("playlists") or []):
+            return False
         if "cdj" in f and t.get("cdj") != f["cdj"]:
             return False
         return True

@@ -213,8 +213,9 @@ def read_playlists(conn):
     """{content_id: [(playlist_path, position), ...]} et la liste des playlists."""
     if not columns(conn, "djmdPlaylist"):
         return {}, []
-    pls = {str(r["ID"]): r for r in rows(conn, "SELECT ID, Name, ParentID, Attribute FROM djmdPlaylist"
-                                         " WHERE 1=1%s" % _deleted_clause(conn, "djmdPlaylist"))}
+    seq = "Seq" if "Seq" in columns(conn, "djmdPlaylist") else "0"
+    pls = {str(r["ID"]): r for r in rows(conn, "SELECT ID, Name, ParentID, Attribute, %s AS Seq FROM djmdPlaylist"
+                                         " WHERE 1=1%s" % (seq, _deleted_clause(conn, "djmdPlaylist")))}
 
     def full(pid, depth=0):
         p = pls.get(str(pid))
@@ -229,7 +230,15 @@ def read_playlists(conn):
         by_track.setdefault(str(r["ContentID"]), []).append(
             {"playlist": full(r["PlaylistID"]), "playlist_id": str(r["PlaylistID"]),
              "position": r["TrackNo"], "entry_id": str(r["ID"])})
-    plist = [{"id": k, "name": full(k), "attribute": v["Attribute"]} for k, v in pls.items()]
+    # Attribute : 0 playlist, 1 dossier, 4 liste intelligente (Rekordbox 6/7)
+    kinds = {0: "playlist", 1: "dossier", 4: "intelligente"}
+    plist = []
+    for k, v in pls.items():
+        parent = str(v["ParentID"])
+        plist.append({"id": k, "name": full(k), "nom": v["Name"] or "", "attribute": v["Attribute"],
+                      "type": kinds.get(v["Attribute"], "playlist"), "seq": v["Seq"] or 0,
+                      "parent": parent if parent in pls else None})
+    plist.sort(key=lambda p: (p["seq"], p["nom"].lower()))
     return by_track, plist
 
 

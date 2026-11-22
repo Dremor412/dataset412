@@ -6,248 +6,458 @@
 <title>RB Toolkit</title>
 <style>
 /* Compatible Safari 12 (Mojave) : pas de ?. ni ??, pas de gap en flexbox. */
-:root{--bg:#121417;--panel:#1b1e23;--line:#2b3038;--txt:#e6e8eb;--dim:#8c939d;--acc:#4fb3a9;
---ok:#5cb85c;--warn:#e0a030;--bad:#d9534f;--mono:Menlo,Consolas,monospace}
+:root{--bg:#111316;--panel:#191c21;--panel2:#1f232a;--line:#2a2f37;--txt:#e6e8eb;--dim:#8c939d;--acc:#4fb3a9;
+--ok:#5cb85c;--warn:#e0a030;--bad:#e06660;--mono:Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif}
-header{display:flex;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
-header h1{font-size:16px;margin:0 20px 0 0;letter-spacing:.5px}
-.vu{display:flex;align-items:center;margin-right:18px}
-.vu span{display:inline-block;width:22px;height:10px;margin-right:3px;border-radius:2px;background:#30353d}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+header h1{font-size:15px;margin:0 18px 0 0;letter-spacing:.5px;white-space:nowrap}
+.vu{display:flex;align-items:center;margin-right:16px;cursor:pointer}
+.vu span{display:inline-block;width:20px;height:10px;margin-right:3px;border-radius:2px;background:#30353d}
 .vu span.on0{background:#3d8b85}.vu span.on1{background:#4fb3a9}.vu span.on2{background:#7fd1a0}.vu span.on3{background:#c8e27a}
 .vu b{margin-left:6px;font-size:12px;color:var(--dim);font-weight:normal}
-#libinfo{color:var(--dim);font-size:12px;flex:1}
-.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:6px;background:#2b3038}
-.pill.bad{background:#5a2626;color:#ffd3d1}.pill.ok{background:#22412a;color:#c9f0cf}.pill.warn{background:#4a3a15;color:#ffe3a8}
-main{max-width:1250px;margin:0 auto;padding:14px 20px 80px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
-section>h2{margin:0;padding:11px 14px;font-size:14px;cursor:pointer;user-select:none;display:flex;align-items:center}
-section>h2:before{content:"▸";width:16px;color:var(--dim);transition:transform .15s}
-section.open>h2:before{transform:rotate(90deg)}
-section>h2 small{color:var(--dim);font-weight:normal;margin-left:10px}
-section .body{display:none;padding:4px 14px 14px;border-top:1px solid var(--line)}
-section.open .body{display:block}
-button{background:#2a3038;color:var(--txt);border:1px solid #3a414b;border-radius:4px;padding:5px 11px;font-size:13px;cursor:pointer;margin:4px 6px 4px 0}
+#libinfo{color:var(--dim);font-size:12px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.layout{flex:1;display:flex;min-height:0}
+nav{width:200px;flex:none;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:8px 0}
+nav a{display:flex;align-items:center;padding:7px 16px;color:var(--txt);text-decoration:none;font-size:13.5px;cursor:pointer}
+nav a:hover{background:var(--panel2);text-decoration:none}
+nav a.on{background:#203a38;border-left:3px solid var(--acc);padding-left:13px}
+nav a .n{margin-left:auto;font-size:11px;color:var(--dim)}
+nav .grp{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;padding:14px 16px 4px}
+nav a.sub{padding-left:28px;font-size:13px}
+nav a.sub.on{padding-left:25px}
+main{flex:1;overflow:auto;padding:16px 20px 90px;min-width:0}
+aside{width:440px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:14px 16px 90px;display:none}
+aside.open{display:block}
+h2{font-size:17px;margin:0 0 4px}
+h3{font-size:14px;margin:18px 0 6px}
+.lead{color:var(--dim);margin:0 0 14px;font-size:13px;max-width:900px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-gap:10px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer}
+.stat b{display:block;font-size:22px;font-weight:600}.stat span{color:var(--dim);font-size:12px}
+.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}.stat.ok b{color:var(--ok)}
+button{background:#2a3038;color:var(--txt);border:1px solid #3a414b;border-radius:4px;padding:5px 11px;font-size:13px;cursor:pointer;margin:3px 6px 3px 0;font-family:inherit}
 button:hover{border-color:var(--acc)}
 button.prim{background:#245e59;border-color:#2f7d76}
 button.danger{background:#5a2626;border-color:#7d3434}
-button:disabled{opacity:.45;cursor:default}
-input,select{background:#0f1114;color:var(--txt);border:1px solid #3a414b;border-radius:4px;padding:5px 8px;font-size:13px;margin:4px 6px 4px 0}
-input[type=search]{width:100%;font-size:16px;padding:9px 12px}
-label{color:var(--dim);font-size:12px;margin-right:12px}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
-th{text-align:left;color:var(--dim);font-weight:normal;border-bottom:1px solid var(--line);padding:5px 6px;position:sticky;top:0;background:var(--panel)}
-td{border-bottom:1px solid #22262c;padding:5px 6px;vertical-align:top}
+button.small{padding:2px 8px;font-size:12px}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{background:#0f1114;color:var(--txt);border:1px solid #3a414b;border-radius:4px;padding:5px 8px;font-size:13px;margin:3px 6px 3px 0;font-family:inherit}
+textarea{font-family:var(--mono);font-size:12px;width:100%}
+input[type=search]{width:100%;font-size:15px;padding:8px 12px}
+input[type=checkbox]{margin:0 6px 0 0;vertical-align:middle}
+label.opt{display:block;margin:8px 0}
+label.opt .t{display:block;font-size:13px}
+label.opt .h{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.chips{margin:8px 0}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;background:#262b33;border:1px solid #343a44;margin:0 6px 6px 0;cursor:pointer}
+.chip.on{background:#245e59;border-color:#2f7d76}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin-left:4px;background:#2b3038;white-space:nowrap}
+.pill.bad{background:#5a2626;color:#ffd3d1}.pill.ok{background:#22412a;color:#c9f0cf}.pill.warn{background:#4a3a15;color:#ffe3a8}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--dim);font-weight:normal;border-bottom:1px solid var(--line);padding:5px 6px;position:sticky;top:0;background:var(--bg);cursor:pointer;white-space:nowrap;z-index:1}
+th.nosort{cursor:default}
+td{border-bottom:1px solid #20242a;padding:4px 6px;vertical-align:top}
+tbody tr:hover td{background:#171a1f}
+tr.click{cursor:pointer}
 tr.miss td{color:#ffb3ae}
-td.path,.path{font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-all}
+tr.sel td{background:#1c2d2b}
+.path{font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-all}
+td.cut{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .conf{display:inline-block;min-width:38px;text-align:right;font-family:var(--mono)}
 .c-hi{color:var(--ok)}.c-mid{color:var(--warn)}.c-lo{color:var(--bad)}
-.scroll{max-height:520px;overflow:auto}
-.log{font-family:var(--mono);font-size:11.5px;background:#0d0f12;border:1px solid var(--line);border-radius:4px;padding:8px;max-height:200px;overflow:auto;white-space:pre-wrap;color:#b9c0c9}
-.help{color:var(--dim);font-size:12.5px;margin:8px 0}
-.row{display:flex;flex-wrap:wrap;align-items:center}
-.kv{font-size:12px;color:var(--dim)}.kv b{color:var(--txt);font-weight:normal}
+.log{font-family:var(--mono);font-size:11.5px;background:#0d0f12;border:1px solid var(--line);border-radius:4px;padding:8px;max-height:260px;overflow:auto;white-space:pre-wrap;color:#b9c0c9}
+.kv{display:grid;grid-template-columns:130px 1fr;font-size:12.5px}
+.kv div{padding:3px 0;border-bottom:1px solid #20242a}
+.kv div:nth-child(odd){color:var(--dim)}
 .note{border-left:3px solid var(--warn);padding:6px 10px;background:#221d12;margin:8px 0;font-size:12.5px}
+.note.info{border-color:var(--acc);background:#13211f}
+.steps{display:flex;margin:10px 0 12px;flex-wrap:wrap}
+.steps span{padding:4px 10px;border:1px solid var(--line);margin-right:-1px;font-size:12px;color:var(--dim)}
+.steps span.done{color:var(--ok)}.steps span.cur{color:var(--txt);background:#203a38;border-color:#2f7d76}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.tree{font-size:13px}
+.tree div{padding:3px 6px;cursor:pointer;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree div:hover{background:var(--panel2)}
+.tree div.on{background:#203a38}
+.tree .f{color:var(--dim)}
+.cols2{display:flex;align-items:flex-start}
+.cols2>.l{width:280px;flex:none;margin-right:14px;max-height:calc(100vh - 170px);overflow:auto}
+.cols2>.r{flex:1;min-width:0}
+#selbar{position:fixed;left:200px;right:0;bottom:0;background:#18302d;border-top:1px solid #2f7d76;padding:8px 16px;display:none;align-items:center;z-index:20}
+#selbar.open{display:flex}
+#tasks{position:fixed;right:14px;bottom:56px;width:420px;max-height:50vh;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:10px 12px;display:none;z-index:30}
+#tasks.open{display:block}
+.close{float:right;cursor:pointer;color:var(--dim)}
+.muted{color:var(--dim)}
+.cues td{font-family:var(--mono)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 </style>
 </head>
 <body>
 <header>
   <h1>RB Toolkit</h1>
-  <div class="vu" id="vu" title="Niveau de capacité"><span></span><span></span><span></span><span></span><b id="vutxt"></b></div>
+  <div class="vu" id="vu" title="Niveau de capacité — cliquer pour le détail" onclick="go('env')"><span></span><span></span><span></span><span></span><b id="vutxt"></b></div>
   <div id="libinfo">…</div>
+  <button onclick="toggleTasks()">Tâches <span id="tcount"></span></button>
   <button class="prim" onclick="lire()">Relire la collection</button>
 </header>
-<main>
+<div class="layout">
+<nav id="nav">
+  <a data-v="tableau">Tableau de bord</a>
+  <a data-v="collection">Collection <span class="n" id="n-coll"></span></a>
+  <a data-v="playlists">Playlists <span class="n" id="n-pl"></span></a>
+  <div class="grp">Outils</div>
+  <a class="sub" data-v="outil:relocalisation">Relocaliser</a>
+  <a class="sub" data-v="outil:conversion">Convertir pour CDJ</a>
+  <a class="sub" data-v="outil:doublons">Doublons</a>
+  <a class="sub" data-v="outil:genres">Genres et labels</a>
+  <a class="sub" data-v="outil:loudness">Niveau sonore</a>
+  <a class="sub" data-v="outil:fiches">Fiches</a>
+  <div class="grp">Suivi</div>
+  <a data-v="plans">Plans <span class="n" id="n-plans"></span></a>
+  <a data-v="journal">Historique</a>
+  <a data-v="quarantaine">Quarantaine</a>
+  <div class="grp">Configuration</div>
+  <a data-v="reglages">Réglages</a>
+  <a data-v="env">Environnement</a>
+</nav>
+<main id="main"></main>
+<aside id="detail"></aside>
+</div>
+<div id="selbar">
+  <b id="selcount"></b>&nbsp;sélectionné(s)
+  <span class="spacer"></span>
+  <span class="muted" style="margin-right:8px">Préparer un plan sur la sélection :</span>
+  <button onclick="outilSel('conversion')">Convertir</button>
+  <button onclick="outilSel('loudness')">Niveau sonore</button>
+  <button onclick="outilSel('genres')">Genres</button>
+  <button onclick="outilSel('doublons')">Doublons</button>
+  <button onclick="outilSel('relocalisation')">Relocaliser</button>
+  <button onclick="outilSel('fiches')">Fiches</button>
+  <button class="small" onclick="selClear()">Vider</button>
+</div>
+<div id="tasks"></div>
 
-<section id="s-recherche" class="open"><h2>Recherche<small>tous les mots, n'importe quel ordre · manquant · hors:rb · genre: · label: · bpm:124-128 · ext:mp3 · dossier:</small></h2>
-<div class="body">
-  <input type="search" id="q" placeholder="ex. hessle 128   ·   manquant   ·   ext:flac genre:techno" oninput="chercherBientot()" autofocus>
-  <div id="qinfo" class="help"></div>
-  <div class="scroll"><table id="qres"></table></div>
-</div></section>
-
-<section id="s-reloc"><h2>Relocaliser les morceaux perdus<small>taille à l'octet, empreintes, règles de chemin, contrôle du remplacement</small></h2>
-<div class="body">
-  <p class="help">Indexe la clé une fois (aucun fichier ouvert), retrouve chaque manquant par nom, taille et fiche, déduit les déplacements d'ensemble, et vérifie que le fichier retrouvé peut garder cues et grille (sinon : nouvelle analyse proposée).</p>
-  <div class="row"><input id="reloc-racine" placeholder="dossier à indexer (défaut : config)" size="40">
-  <label><input type="checkbox" id="reloc-re"> réindexer</label>
-  <button class="prim" onclick="preparer('relocalisation',{racine:val('reloc-racine'),reindexer:chk('reloc-re')})">Préparer le plan</button></div>
-</div></section>
-
-<section id="s-conv"><h2>Convertir pour les platines<small>WAV PCM classique — jamais d'en-tête EXTENSIBLE</small></h2>
-<div class="body">
-  <p class="help"><b>Universel</b> : WAV 16/24 bits à 44,1/48 kHz, lu par tous les CDJ/XDJ depuis le CDJ-900/2000. Les WAV « EXTENSIBLE » (cause n°1 des refus) sont réparés sans toucher un échantillon. Les sources sans perte n'ont aucun risque de décalage ; MP3/AAC restent bloqués tant que l'étalonnage n'est pas fait.</p>
-  <div class="row"><select id="conv-profil"><option value="universel">universel (recommandé)</option><option value="legacy">legacy 16 bits 44,1 kHz</option><option value="aiff">AIFF</option><option value="archive">archive FLAC</option></select>
-  <input id="conv-forcer" placeholder="forcer : mp3,m4a (facultatif)" size="24">
-  <button class="prim" onclick="preparer('conversion',{profil:val('conv-profil'),forcer:val('conv-forcer')})">Préparer le plan</button></div>
-</div></section>
-
-<section id="s-doub"><h2>Doublons<small>pourcentage de doute, rien n'est supprimé</small></h2>
-<div class="body">
-  <p class="help">Versions différentes (radio edit, dub, remix…) : jamais des doublons. Rien n'est coché d'office. À l'exécution, les entrées de playlist du perdant passent au gagnant <b>à la même position</b>, puis le fichier perdant part en quarantaine.</p>
-  <div class="row"><label>score min <input id="doub-min" type="number" value="50" style="width:60px"></label>
-  <label><input type="checkbox" id="doub-ac"> empreinte acoustique (fpcalc)</label>
-  <button class="prim" onclick="preparer('doublons',{score_min:val('doub-min'),acoustique:chk('doub-ac')})">Préparer le plan</button></div>
-</div></section>
-
-<section id="s-genres"><h2>Genres et labels<small>signaux locaux d'abord, web à la demande</small></h2>
-<div class="body">
-  <p class="help">Tags du fichier, URL Bandcamp du commentaire, dossiers Soulseek, déduction par label et par artiste. Puis, si demandé : Discogs (jeton gratuit), Bandcamp, MusicBrainz. &gt;85 % coché, 60-85 % à valider, &lt;60 % laissé vide.</p>
-  <div class="row"><label><input type="checkbox" id="gen-net"> utiliser le réseau</label>
-  <label><input type="checkbox" id="gen-tous"> aussi les morceaux déjà renseignés</label>
-  <button class="prim" onclick="preparer('genres',{reseau:chk('gen-net'),tous:chk('gen-tous')})">Préparer le plan</button></div>
-</div></section>
-
-<section id="s-loud"><h2>Niveau sonore<small>gain pur, jamais d'écrêtage ni de limiteur</small></h2>
-<div class="body">
-  <p class="help">Mesure EBU R128 (décodage complet : 1 à 3 s par morceau, mis en cache). Cible « auto » = médiane de votre collection. Un gain ne change pas la durée : cues et grille intacts.</p>
-  <div class="row"><input id="loud-cible" placeholder="cible LUFS (auto)" size="14"><input id="loud-lim" placeholder="limite de mesures" size="16">
-  <button class="prim" onclick="preparer('loudness',{cible:val('loud-cible'),limite:val('loud-lim')})">Mesurer et préparer</button></div>
-</div></section>
-
-<section id="s-fiches"><h2>Fiches de morceau<small>l'équivalent des .asd d'Ableton</small></h2>
-<div class="body">
-  <p class="help">Photographie de chaque morceau (cues, grille temps par temps, playlists, tags, identité du fichier) dans data/fiches/. Sert à la relocalisation, au contrôle des remplacements, et à reconstruire un rekordbox.xml si la base est perdue (<span class="path">python3 rbt.py fiches --vers-xml secours.xml</span>).</p>
-  <button class="prim" onclick="preparer('fiches',{})">Mettre à jour les fiches</button>
-</div></section>
-
-<section id="s-plans" class="open"><h2>Plans<small>relire · cocher · valider · répéter · appliquer</small></h2>
-<div class="body">
-  <div class="scroll" style="max-height:220px"><table id="plans"></table></div>
-  <div id="planview"></div>
-</div></section>
-
-<section id="s-taches"><h2>Tâches en cours</h2><div class="body"><div id="taches"></div></div></section>
-
-<section id="s-journal"><h2>Historique<small>chaque action garde son opération inverse</small></h2>
-<div class="body"><div class="scroll"><table id="journal"></table></div></div></section>
-
-<section id="s-quar"><h2>Quarantaine<small>rien n'est supprimé sans vous</small></h2>
-<div class="body"><div class="scroll"><table id="quar"></table></div></div></section>
-
-<section id="s-env"><h2>Environnement et réglages</h2>
-<div class="body"><div id="env"></div>
-  <div class="row" style="margin-top:8px"><input id="cfg-k" placeholder="réglage (ex. volume)"><input id="cfg-v" placeholder='valeur (JSON ou texte)' size="40"><button onclick="setcfg()">Enregistrer</button></div>
-</div></section>
-</main>
 <script>
 var TOKEN = "__RBT_TOKEN__";
 function $(id){return document.getElementById(id)}
-function val(id){return $(id).value}
-function chk(id){return $(id).checked}
-function esc(s){if(s===null||s===undefined)return "";return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){if(s===null||s===undefined)return "";return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function api(path,body){
   var o=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-RBT-Token":TOKEN},body:JSON.stringify(body)};
   return fetch(path,o).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erreur||r.status);return j})});
 }
 function err(e){alert("Erreur : "+e.message)}
-Array.prototype.forEach.call(document.querySelectorAll("section>h2"),function(h){h.onclick=function(){h.parentNode.classList.toggle("open")}});
+function dur(s){if(!s&&s!==0)return "";s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function confc(c){if(c===undefined||c===null||c==="")return "";var k=c>=85?"c-hi":(c>=60?"c-mid":"c-lo");return '<span class="conf '+k+'">'+c+' %</span>'}
+function pill(t,k){return '<span class="pill '+(k||"")+'">'+esc(t)+'</span>'}
+function attr(o){return esc(JSON.stringify(o))}
 
-/* --- état --- */
-function etat(){api("/api/etat").then(function(s){
-  var n=s.capacites.niveau,spans=$("vu").getElementsByTagName("span");
-  for(var i=0;i<4;i++)spans[i].className=i<=n?"on"+i:"";
-  $("vutxt").textContent="niveau "+n;
+/* ------------------------------------------------------------ état global */
+var S={etat:null,caps:null,sel:{},view:"tableau",lastPlan:null,coll:{q:"",chips:{},tri:"artist",sens:"asc"},pl:null};
+
+function etat(){return api("/api/etat").then(function(s){
+  S.etat=s;var n=s.capacites.niveau,spans=$("vu").getElementsByTagName("span");
   var b=s.bibliotheque||{},t="";
-  if(b.erreur)t='<span class="pill bad">'+esc(b.erreur)+'</span>';
-  else t=b.morceaux+" morceaux · source "+esc(b.source)+" · lu le "+esc(b.lu_le)+(b.manquants?' <span class="pill bad">'+b.manquants+' manquants</span>':' <span class="pill ok">aucun manquant</span>');
-  if(s.rekordbox_ouvert)t+=' <span class="pill warn">Rekordbox ouvert : écriture impossible</span>';
-  if(!s.config.ecriture_validee)t+=' <span class="pill warn">test d\'écriture à faire (10 morceaux max)</span>';
+  if(b.erreur)t='<span class="pill bad">'+esc(b.erreur)+'</span> — réglez l\'emplacement de la base dans Réglages';
+  else{t=b.morceaux+" morceaux · "+esc(b.source)+" · lu le "+esc(b.lu_le);$("n-coll").textContent=b.morceaux;}
+  if(b.manquants)t+=' '+pill(b.manquants+" manquants","bad");
+  if(s.rekordbox_ouvert)t+=' '+pill("Rekordbox ouvert : écriture impossible","warn");
+  if(!s.config.ecriture_validee)t+=' '+pill("test d'écriture à faire : 10 morceaux max","warn");
   $("libinfo").innerHTML=t;
-  var c=s.capacites;
-  $("env").innerHTML='<div class="kv">Machine <b>'+esc(s.machine)+'</b><br>Données <b class="path">'+esc(s.data)+'</b><br>master.db <b class="path">'+esc(s.master_db||"non trouvée")+'</b><br>sqlcipher3 <b>'+(c.sqlcipher3?"oui":"non")+'</b> · ffmpeg <b>'+esc(c.ffmpeg||"absent")+'</b> · fpcalc <b>'+esc(c.fpcalc||"absent")+'</b></div><pre class="log">'+esc(JSON.stringify(s.config,null,2))+'</pre>';
+  return api("/api/capacites").then(function(c){S.caps=c;
+    for(var i=0;i<4;i++)spans[i].className=i<=c.niveau?"on"+i:"";
+    $("vutxt").textContent="niveau "+c.niveau});
 }).catch(function(e){$("libinfo").textContent=e.message})}
-function lire(){api("/api/lire",{}).then(function(){suivre()}).catch(err)}
-function setcfg(){var v=val("cfg-v");try{v=JSON.parse(v)}catch(e){}var o={};o[val("cfg-k")]=v;api("/api/config",o).then(etat).catch(err)}
+function lire(){api("/api/lire",{}).then(function(){openTasks();suivre(function(){etat();render()})}).catch(err)}
 
-/* --- recherche --- */
-var qt=null;
-function chercherBientot(){clearTimeout(qt);qt=setTimeout(chercher,120)}
-function chercher(){
-  var q=val("q");if(!q.trim()){$("qres").innerHTML="";$("qinfo").textContent="";return}
-  var t0=Date.now();
-  api("/api/chercher?q="+encodeURIComponent(q)).then(function(r){
-    $("qinfo").textContent=r.total+" résultat(s) en "+(Date.now()-t0)+" ms";
-    var h='<tr><th>Artiste</th><th>Titre</th><th>Genre</th><th>Label</th><th>BPM</th><th>Cues</th><th>Fichier</th></tr>';
-    r.resultats.forEach(function(t){
-      var miss=t.exists===false,extra="";
-      var prev=(t.emplacements_connus||[]).slice(1);if(miss&&prev.length)extra='<br>était aussi : '+prev.map(esc).join("<br>était aussi : ");
-      h+='<tr class="'+(miss?"miss":"")+'"><td>'+esc(t.artist)+'</td><td>'+esc(t.title)+(t.hors_rb?' <span class="pill">hors Rekordbox</span>':'')+(miss?' <span class="pill bad">manquant</span>':'')+'</td><td>'+esc(t.genre)+'</td><td>'+esc(t.label)+'</td><td>'+(t.bpm?t.bpm.toFixed(1):"")+'</td><td>'+(t.n_cues||"")+'</td><td class="path">'+esc(t.path)+extra+'</td></tr>';
-    });
-    $("qres").innerHTML=h;
-  }).catch(function(e){$("qinfo").textContent=e.message})
-}
+/* ------------------------------------------------------------ navigation */
+function go(v){S.view=v;Array.prototype.forEach.call(document.querySelectorAll("nav a"),function(a){a.className=(a.className.indexOf("sub")>=0?"sub ":"")+(a.getAttribute("data-v")===v?"on":"")});
+  try{localStorage.setItem("rbt-vue",v)}catch(e){}render()}
+Array.prototype.forEach.call(document.querySelectorAll("nav a"),function(a){a.onclick=function(){go(a.getAttribute("data-v"))}});
+function render(){var v=S.view;
+  if(v==="tableau")return vTableau();if(v==="collection")return vCollection();if(v==="playlists")return vPlaylists();
+  if(v.indexOf("outil:")===0)return vOutil(v.slice(6));if(v==="plans")return vPlans();if(v==="journal")return vJournal();
+  if(v==="quarantaine")return vQuar();if(v==="reglages")return vReglages();if(v==="env")return vEnv()}
 
-/* --- plans --- */
-function preparer(type,opts){api("/api/preparer",{type:type,options:opts}).then(function(){$("s-taches").classList.add("open");suivre()}).catch(err)}
-function plans(){api("/api/plans").then(function(ps){
-  var h='<tr><th>Plan</th><th>Type</th><th>Cochés</th><th>État</th><th>Préparé sur</th><th></th></tr>';
-  ps.forEach(function(p){h+='<tr><td>'+esc(p.id)+'</td><td>'+esc(p.type)+'</td><td>'+p.choisis+' / '+p.n+'</td><td>'+(p.valide?'<span class="pill ok">validé</span>':'<span class="pill">à valider</span>')+(p.executions?' <span class="pill">'+p.executions+' exécution(s)</span>':'')+'</td><td class="path">'+esc(p.machine)+'</td><td><button onclick="voir(\''+p.id+'\')">Ouvrir</button></td></tr>'});
-  $("plans").innerHTML=h;
-})}
-var COLS={
- relocalisation:function(e){return [esc(e.artiste)+" — "+esc(e.titre),'<span class="path">'+esc(e.ancien)+'</span><br>→ <span class="path">'+esc(e.nouveau||"introuvable")+'</span>',esc((e.raisons||[]).join(", ")),verdict(e.verdict)+'<br><small>'+esc((e.verdict_raisons||[]).join(", "))+'</small>']},
- conversion:function(e){var a=e.avant||{},b=e.apres||{};return [esc(e.artiste)+" — "+esc(e.titre),esc(e.action),esc(a.format+" "+(a.bits||"")+"b "+a.frequence+(a.extensible?" EXTENSIBLE":""))+" → "+esc(b.format?(b.format+" "+b.bits+"b "+b.frequence):""),esc(e.risque_grille||e.raison||"")+(e.alertes&&e.alertes.length?'<br><span class="c-mid">'+esc(e.alertes.join(" · "))+'</span>':'')]},
- doublons:function(e){var g=e.gagnant;return ['<b>'+esc(g.artiste)+" — "+esc(g.titre)+'</b> <span class="pill">'+esc(g.format)+' · '+g.cues+' cues · '+g.playlists+' pl.</span><br><span class="path">'+esc(g.chemin)+'</span>',e.perdants.map(function(p){return esc(p.titre)+' <span class="pill">'+esc(p.format)+' · '+p.cues+' cues · '+p.playlists+' pl.</span><br><span class="path">'+esc(p.chemin)+'</span>'}).join("<br>"),esc(e.raisons_gagnant.join(", ")),esc(e.paires.map(function(p){return p.raisons.join(", ")}).join(" | "))]},
- genres:function(e){return [esc(e.artiste)+" — "+esc(e.titre),'<b>'+esc(e.genre_propose||"non identifié")+'</b>'+(e.indice?' <small>(indice : '+esc(e.indice)+')</small>':''),esc(e.label_propose||""),esc((e.sources||[]).join(" · "))]},
- loudness:function(e){return [esc(e.artiste)+" — "+esc(e.titre),(e.gain_db>0?"+":"")+e.gain_db+" dB",(e.lufs||0).toFixed(1)+" LUFS · crête "+(e.crete_dbtp===null?"?":e.crete_dbtp.toFixed(1))+" dBTP",esc(e.explication)]}
+/* ------------------------------------------------------------ sélection */
+function selCount(){return Object.keys(S.sel).length}
+function selUpdate(){var n=selCount();$("selcount").textContent=n;$("selbar").className=n?"open":""}
+function selToggle(id,on){if(on)S.sel[id]=1;else delete S.sel[id];selUpdate()}
+function selClear(){S.sel={};selUpdate();Array.prototype.forEach.call(document.querySelectorAll("input.sel"),function(c){c.checked=false;var tr=c.parentNode.parentNode;tr.className=tr.className.replace(" sel","")})}
+function outilSel(t){S.portee="selection";go("outil:"+t)}
+
+/* ------------------------------------------------------------ tableau de bord */
+function stat(n,label,cls,act){return '<div class="stat '+(cls||"")+'" onclick="'+(act||"")+'"><b>'+n+'</b><span>'+label+'</span></div>'}
+function vTableau(){$("main").innerHTML='<h2>Tableau de bord</h2><p class="lead">Chargement…</p>';
+  api("/api/tableau").then(function(d){
+    var h='<h2>Tableau de bord</h2><p class="lead">Collection lue depuis <b>'+esc(d.source)+'</b> le '+esc(d.lu_le)+' sur '+esc(d.machine)+'. Cliquer une case ouvre la liste correspondante.</p>';
+    h+='<div class="grid">'+stat(d.morceaux,"morceaux","","filtre('')")+stat(d.manquants,"manquants",d.manquants?"bad":"ok","filtre('manquant')")+
+      stat(d.sans_genre,"sans genre",d.sans_genre?"warn":"ok","filtre('sans:genre')")+stat(d.sans_label,"sans label","","filtre('sans:label')")+
+      stat(d.sans_cue,"sans cue","","filtre('sans:cue')")+stat(d.playlists,"playlists","","go('playlists')")+'</div>';
+    h+='<div class="card"><b>Formats</b><div class="chips" style="margin-top:8px">'+Object.keys(d.formats).sort(function(a,b){return d.formats[b]-d.formats[a]}).map(function(k){return '<span class="chip" onclick="filtre(\'ext:'+esc(k)+'\')">'+esc(k)+' · '+d.formats[k]+'</span>'}).join("")+'</div>';
+    if(d.audit&&d.audit.cdj){var c=d.audit.cdj;h+='<b>Lisibilité sur platine</b> (dernier audit) : '+pill((c.universel||0)+" partout","ok")+(c.recent?pill(c.recent+" platines récentes seulement","warn"):"")+(c.risque?pill(c.risque+" à risque (WAV EXTENSIBLE…)","bad"):"")+(c.illisible?pill(c.illisible+" illisibles","bad"):"")+
+      '<div class="muted" style="margin-top:6px;font-size:12px">MP3/AAC : '+esc(d.audit.part_compressee)+' % · fréquences '+esc(JSON.stringify(d.audit.frequences))+' · doublons probables '+esc(d.audit.doublons_probables)+'</div>';}
+    else h+='<div class="note info">Aucun audit encore : il dit quels fichiers les platines refuseront. <button class="small prim" onclick="tache(\'recon\')">Lancer l\'audit</button></div>';
+    h+='</div><div class="row" style="align-items:flex-start"><div class="card" style="flex:1;margin-right:12px"><b>Genres</b><div class="chips" style="margin-top:8px">'+d.genres.map(function(g){return '<span class="chip" onclick="filtre(\'genre:'+esc(g[0].split(" ")[0])+'\')">'+esc(g[0])+' · '+g[1]+'</span>'}).join("")+'</div></div>'+
+       '<div class="card" style="flex:1"><b>Labels</b><div class="chips" style="margin-top:8px">'+d.labels.map(function(g){return '<span class="chip" onclick="filtre(\'label:'+esc(g[0].split(" ")[0])+'\')">'+esc(g[0])+' · '+g[1]+'</span>'}).join("")+'</div></div></div>';
+    h+='<div class="card"><b>Plans</b>';
+    if(!d.plans_a_valider.length&&!d.plans_valides.length)h+='<p class="muted">Aucun plan. Choisir un outil dans le menu.</p>';
+    d.plans_a_valider.forEach(function(p){h+='<div>'+pill("à valider","warn")+' <a href="#" onclick="ouvrirPlan(\''+p.id+'\');return false">'+esc(p.id)+'</a> <span class="muted">'+p.choisis+'/'+p.n+' cochés</span></div>'});
+    d.plans_valides.forEach(function(p){h+='<div>'+pill("validé","ok")+' <a href="#" onclick="ouvrirPlan(\''+p.id+'\');return false">'+esc(p.id)+'</a> <span class="muted">'+p.executions+' exécution(s)</span></div>'});
+    h+='</div>';$("main").innerHTML=h;
+  }).catch(function(e){$("main").innerHTML='<h2>Tableau de bord</h2><div class="note">'+esc(e.message)+'</div><p>Vérifier l\'emplacement de la base dans <a href="#" onclick="go(\'reglages\')">Réglages</a>, puis « Relire la collection ».</p>'})}
+function filtre(q){S.coll.q=q;go("collection")}
+
+/* ------------------------------------------------------------ table de morceaux */
+var COLS=[["sel","",0],["artist","Artiste"],["title","Titre"],["genre","Genre"],["label","Label"],["bpm","BPM"],["key","Ton."],["length","Durée"],["ext","Format"],["n_cues","Cues"],["n_playlists","Pl."],["path","Fichier"]];
+function trackTable(rows,opts){opts=opts||{};
+  var cols=opts.position?[["position","#"]].concat(COLS):COLS;
+  var h='<table><thead><tr>'+cols.map(function(c){if(c[0]==="sel")return '<th class="nosort"><input type="checkbox" onclick="selAll(this)"></th>';
+    var arrow=S.coll.tri===c[0]&&!opts.position?(S.coll.sens==="asc"?" ▲":" ▼"):"";
+    return '<th'+(opts.position?' class="nosort"':' onclick="trier(\''+c[0]+'\')"')+'>'+c[1]+arrow+'</th>'}).join("")+'</tr></thead><tbody>';
+  rows.forEach(function(t){var id=t.id,sel=id&&S.sel[id];
+    h+='<tr class="click'+(t.exists===false?" miss":"")+(sel?" sel":"")+'" '+(id?'onclick="detail(\''+esc(id)+'\',event)"':'')+'>'+
+     (opts.position?'<td>'+esc(t.position)+'</td>':'')+
+     '<td>'+(id?'<input type="checkbox" class="sel" data-id="'+esc(id)+'" '+(sel?"checked":"")+' onclick="event.stopPropagation();selToggle(this.getAttribute(\'data-id\'),this.checked);this.parentNode.parentNode.className=\'click\'+(this.checked?\' sel\':\'\')">':'')+'</td>'+
+     '<td>'+esc(t.artist)+'</td><td>'+esc(t.title)+(t.exists===false?pill("manquant","bad"):"")+(t.hors_rb?pill("hors Rekordbox"):"")+'</td><td>'+esc(t.genre)+'</td><td>'+esc(t.label)+'</td>'+
+     '<td>'+(t.bpm?t.bpm.toFixed(1):"")+'</td><td>'+esc(t.key)+'</td><td>'+dur(t.length)+'</td><td>'+esc(t.ext)+'</td><td>'+(t.n_cues||"")+'</td><td>'+(t.n_playlists||"")+'</td><td class="path cut" title="'+esc(t.path)+'">'+esc(t.path)+'</td></tr>'});
+  return h+'</tbody></table>'}
+function selAll(cb){Array.prototype.forEach.call(document.querySelectorAll("#main input.sel"),function(c){c.checked=cb.checked;selToggle(c.getAttribute("data-id"),cb.checked);c.parentNode.parentNode.className="click"+(cb.checked?" sel":"")})}
+
+/* ------------------------------------------------------------ collection */
+var CHIPS=[["manquant","Manquants"],["sans:genre","Sans genre"],["sans:label","Sans label"],["sans:cue","Sans cue"],["ext:mp3","MP3"],["ext:wav","WAV"],["ext:flac","FLAC"],["ext:aiff","AIFF"],["ext:m4a","M4A"],["hors:rb","Sur la clé, hors Rekordbox"]];
+function vCollection(){
+  var h='<h2>Collection</h2><p class="lead">Tous les mots, dans n\'importe quel ordre, sans accents. Filtres combinables : <span class="path">genre:techno label:hessle bpm:124-128 ext:mp3 dossier:soulseek playlist:"set a" sans:genre manquant hors:rb</span>. Cliquer une ligne ouvre la fiche ; cocher pour agir sur une sélection.</p>'+
+    '<input type="search" id="q" placeholder="Rechercher…" value="'+esc(S.coll.q)+'" oninput="S.coll.q=this.value;collBientot()">'+
+    '<div class="chips">'+CHIPS.map(function(c){var on=(" "+S.coll.q+" ").indexOf(" "+c[0]+" ")>=0;return '<span class="chip'+(on?" on":"")+'" onclick="chip(\''+c[0]+'\')">'+c[1]+'</span>'}).join("")+'</div>'+
+    '<div class="row"><span id="qinfo" class="muted"></span><span class="spacer"></span><button class="small" onclick="selTout()">Sélectionner tous les résultats</button></div><div id="qres"></div>';
+  $("main").innerHTML=h;var q=$("q");q.focus();q.setSelectionRange(q.value.length,q.value.length);collCharger()}
+function chip(c){var q=" "+S.coll.q+" ";if(q.indexOf(" "+c+" ")>=0)q=q.replace(" "+c+" "," ");else q=q+c+" ";S.coll.q=q.replace(/\s+/g," ").trim();vCollection()}
+var ct=null;function collBientot(){clearTimeout(ct);ct=setTimeout(collCharger,140)}
+function trier(c){if(S.coll.tri===c)S.coll.sens=S.coll.sens==="asc"?"desc":"asc";else{S.coll.tri=c;S.coll.sens="asc"}collCharger()}
+var LASTROWS=[];
+function collCharger(){var t0=Date.now();
+  api("/api/collection?q="+encodeURIComponent(S.coll.q)+"&tri="+S.coll.tri+"&sens="+S.coll.sens+"&limite=600").then(function(r){
+    LASTROWS=r.morceaux;$("qinfo").textContent=r.total+" morceau(x)"+(r.total>r.morceaux.length?" — 600 premiers affichés":"")+" · "+(Date.now()-t0)+" ms";
+    $("qres").innerHTML=trackTable(r.morceaux)}).catch(function(e){$("qinfo").textContent=e.message})}
+function selTout(){LASTROWS.forEach(function(t){if(t.id)S.sel[t.id]=1});selUpdate();$("qres").innerHTML=trackTable(LASTROWS)}
+
+/* ------------------------------------------------------------ playlists */
+function vPlaylists(){
+  $("main").innerHTML='<h2>Playlists</h2><p class="lead">Arborescence de Rekordbox, morceaux dans l\'ordre. Les manquants sont en rouge : une relocalisation les remet en place sans toucher à leur position.</p><div class="cols2"><div class="l card tree" id="pltree">…</div><div class="r" id="plview"><p class="muted">Choisir une playlist.</p></div></div>';
+  api("/api/playlists").then(function(pls){S.pls=pls;$("n-pl").textContent=pls.filter(function(p){return p.type!=="dossier"}).length;
+    var kids={};pls.forEach(function(p){var k=p.parent||"";(kids[k]=kids[k]||[]).push(p)});
+    function branch(pid,depth){return (kids[pid]||[]).map(function(p){
+      var ic=p.type==="dossier"?"▸ ":(p.type==="intelligente"?"✱ ":"♪ ");
+      var n=p.type==="dossier"?"":' <span class="muted">'+p.morceaux+'</span>'+(p.manquants?' <span class="c-lo">'+p.manquants+'✕</span>':'');
+      return '<div class="'+(p.type==="dossier"?"f":"")+(S.pl===p.id?" on":"")+'" style="padding-left:'+(6+depth*14)+'px" '+(p.type==="dossier"?"":'data-id="'+esc(p.id)+'" onclick="ouvrirPl(this.getAttribute(\'data-id\'))"')+'>'+ic+esc(p.nom||p.name)+n+'</div>'+branch(p.id,depth+1)}).join("")}
+    $("pltree").innerHTML=branch("",0)||'<p class="muted">Aucune playlist.</p>';
+    if(S.pl)ouvrirPl(S.pl);
+  }).catch(function(e){$("pltree").innerHTML=esc(e.message)})}
+function ouvrirPl(id){S.pl=id;
+  Array.prototype.forEach.call(document.querySelectorAll("#pltree div"),function(d){d.className=d.className.replace(" on","")});
+  api("/api/playlist?id="+encodeURIComponent(id)).then(function(r){
+    var p=(S.pls||[]).filter(function(x){return x.id===id})[0]||{name:id};
+    var miss=r.morceaux.filter(function(t){return t.exists===false}).length;
+    var h='<div class="row"><h3 style="margin:0">'+esc(p.name)+'</h3><span class="muted" style="margin-left:10px">'+r.morceaux.length+' morceaux'+(miss?' · <span class="c-lo">'+miss+' manquants</span>':'')+'</span><span class="spacer"></span>'+
+      '<button class="small" onclick="selPl()">Sélectionner la playlist</button><button class="small" onclick="selPl();outilSel(\'conversion\')">Convertir</button><button class="small" onclick="selPl();outilSel(\'loudness\')">Niveau sonore</button>'+(miss?'<button class="small prim" onclick="selPl();outilSel(\'relocalisation\')">Relocaliser les manquants</button>':'')+'</div>';
+    LASTROWS=r.morceaux;$("plview").innerHTML=h+trackTable(r.morceaux,{position:true})}).catch(err)}
+function selPl(){LASTROWS.forEach(function(t){S.sel[t.id]=1});selUpdate()}
+
+/* ------------------------------------------------------------ fiche morceau */
+var COLORS={1:"#e6559e",2:"#e04a3c",3:"#f08a2c",4:"#f1d12f",5:"#5bc055",6:"#41b5d9",7:"#3f73e0",8:"#9b5fe0"};
+function detail(id,ev){if(ev&&ev.target&&ev.target.tagName==="INPUT")return;
+  var a=$("detail");a.className="open";a.innerHTML='<span class="close" onclick="$(\'detail\').className=\'\'">✕</span><p class="muted">Chargement…</p>';
+  api("/api/morceau?id="+encodeURIComponent(id)).then(function(t){
+    var f=t.fichier,h='<span class="close" onclick="$(\'detail\').className=\'\'">✕</span><h2>'+esc(t.title)+'</h2><div class="muted">'+esc(t.artist)+(t.album?" — "+esc(t.album):"")+'</div>';
+    if(t.cdj){var c=t.cdj.niveau;h+='<div style="margin:10px 0">'+pill(c==="universel"?"lu par toutes les platines":c==="recent"?"platines récentes seulement":c==="risque"?"risque de refus sur platine":"illisible sur platine",c==="universel"?"ok":c==="recent"?"warn":"bad")+(t.cdj.raisons.length?'<div class="muted" style="font-size:12px;margin-top:4px">'+esc(t.cdj.raisons.join(" · "))+'</div>':'')+'</div>'}
+    if(t.exists===false)h+='<div class="note">Fichier introuvable. Emplacements connus :<br>'+(t.emplacements_connus||[]).map(function(p){return '<span class="path">'+esc(p)+'</span>'}).join("<br>")+'</div>';
+    h+='<div class="row">'+(t.exists===false?'<button class="prim" onclick="pour(\''+esc(t.id)+'\',\'relocalisation\')">Relocaliser</button>':'')+
+      '<button onclick="pour(\''+esc(t.id)+'\',\'conversion\')">Convertir</button><button onclick="pour(\''+esc(t.id)+'\',\'loudness\')">Niveau sonore</button><button onclick="pour(\''+esc(t.id)+'\',\'genres\')">Genre</button><button onclick="pour(\''+esc(t.id)+'\',\'doublons\')">Doublons ?</button><button class="small" onclick="selToggle(\''+esc(t.id)+'\',true)">+ sélection</button></div>';
+    h+='<h3>Rekordbox</h3><div class="kv">'+kv("Genre",t.genre)+kv("Label",t.label)+kv("BPM",t.bpm?t.bpm.toFixed(2):"")+kv("Tonalité",t.key)+kv("Durée",dur(t.length))+kv("Note",t.rating?"★★★★★".slice(0,t.rating/51|0):"")+
+      kv("Couleur",t.color&&COLORS[t.color]?'<span class="swatch" style="background:'+COLORS[t.color]+'"></span>':esc(t.color),true)+kv("Commentaire",t.comment)+kv("Ajouté",t.added)+kv("My Tags",(t.mytags||[]).join(", "))+kv("ContentID",t.id)+'</div>';
+    h+='<h3>Cues ('+(t.cues||[]).length+')</h3>';
+    if((t.cues||[]).length)h+='<table class="cues"><tr><th class="nosort">Type</th><th class="nosort">Position</th><th class="nosort">Fin</th><th class="nosort">Nom</th></tr>'+t.cues.map(function(c){var k=c.Kind;return '<tr><td>'+(k?"Hot "+"ABCDEFGH".charAt(k-1):"Mémoire")+'</td><td>'+ms(c.InMsec)+'</td><td>'+(c.OutMsec>0?ms(c.OutMsec):"")+'</td><td>'+esc(c.Comment)+'</td></tr>'}).join("")+'</table>';
+    var g=t.grille;h+='<h3>Grille</h3>'+(g?'<div class="kv">'+kv("Temps",g.n)+kv("Premier temps",ms(g.premier_ms))+kv("1er temps fort",ms(g.premier_temps_fort_ms))+kv("Tempo",g.tempos.join(", ")+(g.dynamique?" (dynamique)":""))+'</div>':'<p class="muted">Analyse introuvable (dossier Rekordbox non accessible ?).</p>');
+    h+='<h3>Playlists ('+(t.playlists||[]).length+')</h3>'+(t.playlists||[]).map(function(p){return '<div><a href="#" data-id="'+esc(p.playlist_id)+'" onclick="S.pl=this.getAttribute(\'data-id\');go(\'playlists\');return false">'+esc(p.playlist)+'</a> <span class="muted">position '+esc(p.position)+'</span></div>'}).join("");
+    if(f){h+='<h3>Fichier</h3><div class="kv">'+kv("Format",(f.format||"")+" "+(f.codec||""))+kv("Fréquence",f.sample_rate?f.sample_rate+" Hz":"")+kv("Profondeur",f.bit_depth?f.bit_depth+" bits":"")+kv("Canaux",f.channels)+kv("Durée exacte",f.duration?f.duration.toFixed(3)+" s":"")+kv("Taille",f.taille?(f.taille/1e6).toFixed(1)+" Mo":"")+
+      (f.format==="wav"?kv("En-tête",f.extensible?"EXTENSIBLE (à réparer)":"PCM classique"):"")+(f.encoder_delay!==null&&f.encoder_delay!==undefined?kv("Retard encodeur",f.encoder_delay+" échantillons"):"")+kv("Blocs",(f.chunks||[]).join(" "))+'</div>';
+      var tg=f.tags||{};if(Object.keys(tg).length)h+='<h3>Tags du fichier</h3><div class="kv">'+Object.keys(tg).map(function(k){return kv(k,tg[k])}).join("")+'</div>'}
+    h+='<h3>Emplacement</h3><div class="path">'+esc(t.path)+'</div>'+(t.ppth&&t.ppth!==t.path?'<div class="note">L\'analyse pointe vers : <span class="path">'+esc(t.ppth)+'</span></div>':'');
+    h+='<div class="muted" style="font-size:12px;margin-top:8px">Fiche : '+(t.fiche?"mise à jour le "+esc(t.fiche.maj):"aucune")+'</div>';
+    a.innerHTML=h}).catch(function(e){a.innerHTML='<span class="close" onclick="$(\'detail\').className=\'\'">✕</span>'+esc(e.message)})}
+function kv(k,v,raw){return '<div>'+esc(k)+'</div><div>'+(raw?v:esc(v===null||v===undefined?"":v))+'</div>'}
+function ms(x){if(x===null||x===undefined)return "";var s=x/1000;return Math.floor(s/60)+":"+("0"+(s%60).toFixed(3)).slice(-6)}
+function pour(id,outil){S.sel={};S.sel[id]=1;selUpdate();outilSel(outil)}
+
+/* ------------------------------------------------------------ outils */
+var OUTILS={
+ relocalisation:{titre:"Relocaliser les morceaux perdus",lead:"Indexe la clé (aucun fichier ouvert), retrouve chaque manquant par son nom, sa <b>taille à l'octet</b> et sa fiche, déduit les déplacements d'ensemble, puis vérifie que le fichier retrouvé peut garder cues et grille. S'il a changé (durée, format), le plan le dit et propose une nouvelle analyse.",
+  options:[["racine","chemin","Dossier à indexer","Vide : le dossier de musique des réglages."],["reindexer","booleen","Réindexer","À cocher si des fichiers ont été ajoutés ou déplacés depuis la dernière indexation."]],
+  ecrit:"FolderPath, FileNameL (+ format si le fichier a changé) et le chemin interne des fichiers d'analyse. Cues, grille, playlists : intacts (même ContentID)."},
+ conversion:{titre:"Convertir pour les platines",lead:"Rend chaque fichier lisible sur toutes les platines. Les WAV à en-tête EXTENSIBLE sont réparés sans toucher un échantillon. Les sources sans perte (FLAC, AIFF, hi-res) n'ont aucun risque de décalage. Les MP3/AAC, déjà lus partout, ne sont convertis que si on le force.",
+  options:[["profil","choix:profil_conversion","Profil de sortie",""],["forcer","texte","Forcer aussi ces formats","Ex. mp3,m4a — convertit même ce qui est déjà lisible. Bloqué tant que l'étalonnage n'est pas fait."],["etalonnage","booleen","Mode étalonnage (10 morceaux max)","Autorise des MP3 non étalonnés pour le test de l'étape 3."]],
+  ecrit:"Nouveau fichier à côté de l'ancien, ancien en quarantaine. En base : chemin, nom, FileType, taille, débit, profondeur, fréquence."},
+ doublons:{titre:"Doublons",lead:"Compare artistes, titres normalisés, durée, taille. Une version différente (radio edit, dub, remix de X) n'est <b>jamais</b> un doublon. Rien n'est coché d'office.",
+  options:[["score_min","nombre","Confiance minimale (%)","50 montre aussi les cas douteux ; 80 seulement les quasi-certains."],["acoustique","booleen","Empreinte acoustique","Départage les cas ambigus en écoutant 60 s (fpcalc requis)."]],
+  ecrit:"Les entrées de playlist du perdant passent au gagnant à la même position ; le fichier perdant part en quarantaine. La ligne du perdant reste dans Rekordbox (manquante) : à retirer à la main."},
+ genres:{titre:"Genres et labels",lead:"Ordre des signaux : tags du fichier, URL Bandcamp du commentaire, dossiers Soulseek, label (≥ 3 morceaux, ≥ 70 % d'accord), artiste ; puis, si demandé, Discogs, Bandcamp, MusicBrainz. Au-dessus de 85 % : coché ; 60-85 % : à valider ; en dessous : laissé vide.",
+  options:[["reseau","booleen","Interroger le web","Discogs demande un jeton gratuit (Réglages › Web)."],["tous","booleen","Aussi les morceaux qui ont déjà un genre","Pour repérer les genres incohérents ; rien n'est coché sans votre accord."]],
+  ecrit:"GenreID et LabelID (le genre est créé s'il n'existe pas, l'orthographe déjà utilisée est reprise)."},
+ loudness:{titre:"Niveau sonore",lead:"Mesure EBU R128 (1 à 3 s par morceau, mise en cache) et propose un gain pur : jamais d'écrêtage, jamais de limiteur ; un morceau qui manque de réserve de crête est signalé, pas compressé. Seules les sources sans perte sont modifiées.",
+  options:[["cible","texte:cible_lufs","Cible (LUFS)","« auto » = médiane de la collection."],["limite","nombre","Nombre max de nouvelles mesures","Pour échantillonner une grosse collection. Vide : tout."]],
+  ecrit:"Le fichier audio (gain), sa taille en base. Durée, cues, grille, BPM inchangés."},
+ fiches:{titre:"Fiches de morceau",lead:"Photographie de chaque morceau — cues, grille temps par temps, playlists, tags, identité du fichier — dans data/fiches/. Sert à relocaliser, à juger un remplacement, et à reconstruire un rekordbox.xml si la base est perdue.",
+  options:[],ecrit:"Rien dans Rekordbox. Écrit data/fiches/ (et <audio>.rbt.json si l'option est activée dans les réglages)."}
 };
-var HEAD={relocalisation:["Morceau","Ancien → nouveau","Indices","Remplacement"],conversion:["Morceau","Action","Avant → après","Risque grille"],doublons:["Gagnant proposé","Perdant(s)","Pourquoi","Indices"],genres:["Morceau","Genre proposé","Label","Sources"],loudness:["Morceau","Gain","Mesure","Détail"]};
-function verdict(v){var m={identique:"ok",compatible:"ok",decalage:"warn",reanalyse:"bad"};var t={identique:"même fichier",compatible:"compatible",decalage:"vérifier le décalage",reanalyse:"nouvelle analyse"};return v?'<span class="pill '+m[v]+'">'+t[v]+'</span>':""}
-var CUR=null;
-function voir(id){api("/api/plan?id="+encodeURIComponent(id)).then(function(p){
-  CUR=p;var f=COLS[p.type]||function(e){return [esc(e.cle),esc(e.action),"",""]};
-  var h='<h3 style="margin:14px 0 4px">'+esc(p.id)+'</h3><div class="kv">'+Object.keys(p.resume||{}).map(function(k){return k+' <b>'+esc(JSON.stringify(p.resume[k]))+'</b>'}).join(" · ")+'</div>';
-  if(p.source_bibliotheque==="xml")h+='<div class="note">Plan préparé depuis l\'export XML : l\'exécution demandera master.db (niveau 1).</div>';
-  h+='<div class="row"><button onclick="tout(true)">Tout cocher</button><button onclick="tout(false)">Tout décocher</button>'+
-     '<button class="prim" onclick="valider()">'+(p.validation?"Revalider":"Valider")+'</button>'+
-     '<button onclick="executer(false)" '+(p.validation?"":"disabled")+'>Répétition (rien ne bouge)</button>'+
-     '<button class="danger" onclick="executer(true)" '+(p.validation?"":"disabled")+'>Appliquer</button></div>';
-  h+='<div class="scroll"><table><tr><th></th><th>Doute</th>'+(HEAD[p.type]||["","","",""]).map(function(x){return "<th>"+x+"</th>"}).join("")+'</tr>';
-  p.elements.forEach(function(e,i){var c=f(e);h+='<tr><td><input type="checkbox" data-k="'+esc(e.cle)+'" '+(e.choix?"checked":"")+' '+(e.statut==="bloque"?"disabled title=\"bloqué\"":"")+' onchange="cocher(this)"></td><td>'+confc(e.confiance)+'</td><td>'+c.join("</td><td>")+'</td></tr>'});
-  h+='</table></div>';
-  if(p.execution&&p.execution.length)h+='<div class="help">Exécutions : '+p.execution.map(function(x){return esc(x.le+" "+x.mode+" : "+x.ok+" ok, "+x.erreurs+" erreur(s)")}).join(" · ")+'</div>';
-  $("planview").innerHTML=h;
-}).catch(err)}
-function cocher(cb){api("/api/choix",{id:CUR.id,cles:[cb.getAttribute("data-k")],choix:cb.checked}).then(function(){plans();voir(CUR.id)}).catch(err)}
-function tout(v){api("/api/choix",{id:CUR.id,cles:CUR.elements.filter(function(e){return e.statut!=="bloque"}).map(function(e){return e.cle}),choix:v}).then(function(){plans();voir(CUR.id)}).catch(err)}
-function valider(){api("/api/valider",{id:CUR.id}).then(function(){plans();voir(CUR.id)}).catch(err)}
+function vOutil(id){var o=OUTILS[id],cfg=(S.etat&&S.etat.config)||{},n=selCount();
+  var cap=S.caps?S.caps.outils.filter(function(x){return x.id===id})[0]:null;
+  var portee=S.portee==="selection"&&n?"selection":(S.portee==="playlist"?"playlist":"collection");
+  var h='<h2>'+o.titre+'</h2><p class="lead">'+o.lead+'</p>';
+  if(cap&&!cap.preparable)h+='<div class="note">Préparation impossible sur cette machine : ffmpeg requis (niveau 2). Voir Environnement.</div>';
+  else if(cap&&!cap.executable)h+='<div class="note info">Le plan peut être préparé et relu ici ; il s\'exécutera sur une machine de niveau '+cap.niveau_exec+' (base Rekordbox'+(cap.niveau_exec>1?" + ffmpeg":"")+').</div>';
+  h+='<div class="card"><b>Portée</b>'+
+    '<label class="opt"><input type="radio" name="portee" value="collection" '+(portee==="collection"?"checked":"")+'> <span>Toute la collection</span></label>'+
+    '<label class="opt"><input type="radio" name="portee" value="selection" '+(portee==="selection"?"checked":"")+' '+(n?"":"disabled")+'> <span>La sélection ('+n+' morceau'+(n>1?"x":"")+')</span>'+(n?'':' <span class="muted">— cocher des morceaux dans Collection ou Playlists</span>')+'</label>'+
+    '<label class="opt"><input type="radio" name="portee" value="playlist" '+(portee==="playlist"?"checked":"")+'> <span>Une playlist :</span> <select id="opt-pl"><option value="">…</option></select></label></div>';
+  if(o.options.length){h+='<div class="card"><b>Paramètres</b>';o.options.forEach(function(op){h+=champ(op,cfg)});h+='</div>'}
+  h+='<div class="card"><b>Ce qui sera modifié à l\'exécution</b><p class="muted" style="margin:6px 0 0">'+o.ecrit+'</p><p class="muted" style="margin:6px 0 0">Préparer ne modifie rien : un plan est produit, à relire, cocher et valider, puis à répéter (sur copies) avant d\'appliquer.</p></div>';
+  h+='<button class="prim" '+(cap&&!cap.preparable?"disabled":"")+' onclick="lancerOutil(\''+id+'\')">'+(id==="fiches"?"Mettre à jour les fiches":"Préparer le plan")+'</button>';
+  $("main").innerHTML=h;
+  api("/api/playlists").then(function(pls){var s=$("opt-pl");if(!s)return;pls.filter(function(p){return p.type!=="dossier"}).forEach(function(p){var e=document.createElement("option");e.value=p.id;e.textContent=p.name+" ("+p.morceaux+")";if(p.id===S.pl)e.selected=true;s.appendChild(e)})})}
+function champ(op,cfg){var k=op[0],type=op[1],lab=op[2],help=op[3],h='<label class="opt"><span class="t">';
+  if(type==="booleen")return h+'<input type="checkbox" id="opt-'+k+'"> '+lab+'</span><span class="h">'+help+'</span></label>';
+  h+=lab+'</span>';
+  if(type.indexOf("choix:")===0){var sc=schema(type.slice(6));h+='<select id="opt-'+k+'">'+sc.choix.map(function(c){return '<option value="'+c[0]+'" '+(cfg[sc.cle]===c[0]?"selected":"")+'>'+esc(c[1])+'</option>'}).join("")+'</select>'}
+  else if(type.indexOf("texte:")===0)h+='<input id="opt-'+k+'" value="'+esc(cfg[type.slice(6)]||"")+'" size="14">';
+  else h+='<input id="opt-'+k+'" '+(type==="nombre"?'type="number" style="width:90px"':'size="50"')+' value="'+(k==="score_min"?50:"")+'">';
+  return h+'<span class="h">'+help+(type.indexOf("choix:")===0||type.indexOf("texte:")===0?" Défaut : réglage « "+esc(schema(type.split(":")[1]).libelle)+" ».":"")+'</span></label>'}
+var SCHEMA=[];function schema(k){return SCHEMA.filter(function(s){return s.cle===k})[0]||{choix:[],libelle:k}}
+function lancerOutil(id){var o=OUTILS[id],opts={};
+  o.options.forEach(function(op){var e=$("opt-"+op[0]);if(!e)return;opts[op[0]]=op[1]==="booleen"?e.checked:e.value});
+  var p=document.querySelector('input[name=portee]:checked').value;
+  if(p==="selection")opts.ids=Object.keys(S.sel);
+  if(p==="playlist"){var pl=$("opt-pl").value;if(!pl)return alert("Choisir une playlist");
+    return api("/api/playlist?id="+encodeURIComponent(pl)).then(function(r){opts.ids=r.morceaux.map(function(t){return t.id});envoyer(id,opts)})}
+  envoyer(id,opts)}
+function envoyer(id,opts){api("/api/preparer",{type:id,options:opts}).then(function(t){openTasks();
+  suivre(function(task){var res=task&&task.resultat;if(res&&res.plan)ouvrirPlan(res.plan);else if(id==="fiches")go("tableau")})}).catch(err)}
+
+/* ------------------------------------------------------------ plans */
+function vPlans(){$("main").innerHTML='<h2>Plans</h2><p class="lead">Un plan ne fait rien tant qu\'il n\'est pas validé. Toute modification annule la validation. La répétition travaille sur des copies ; « Appliquer » journalise chaque morceau avec son opération inverse.</p><div id="plist"></div><div id="planview"></div>';
+  api("/api/plans").then(function(ps){$("n-plans").textContent=ps.filter(function(p){return !p.valide}).length||"";
+    var h='<table><thead><tr><th class="nosort">Plan</th><th class="nosort">Type</th><th class="nosort">Cochés</th><th class="nosort">État</th><th class="nosort">Préparé sur</th></tr></thead><tbody>';
+    ps.forEach(function(p){h+='<tr class="click" onclick="ouvrirPlan(\''+p.id+'\')"><td>'+esc(p.id)+'</td><td>'+esc(p.type)+'</td><td>'+p.choisis+' / '+p.n+'</td><td>'+(p.valide?pill("validé","ok"):pill("à valider"))+(p.executions?pill(p.executions+" exécution(s)"):"")+'</td><td class="path">'+esc(p.machine)+'</td></tr>'});
+    $("plist").innerHTML=ps.length?h+'</tbody></table>':'<p class="muted">Aucun plan. Choisir un outil dans le menu.</p>';
+    if(S.lastPlan)ouvrirPlan(S.lastPlan,true)})}
+function ouvrirPlan(id,inPlace){S.lastPlan=id;if(!inPlace&&S.view!=="plans"){go("plans");return}
+  api("/api/plan?id="+encodeURIComponent(id)).then(function(p){CUR=p;dessinerPlan()}).catch(err)}
+var CUR=null,PF="tous";
+var PCOLS={
+ relocalisation:[["Morceau","Ancien → nouveau","Indices","Remplacement"],function(e){return [lien(e),'<span class="path">'+esc(e.ancien)+'</span><br>→ <span class="path">'+esc(e.nouveau||"introuvable")+'</span>',esc((e.raisons||[]).join(", ")),verdict(e.verdict)+'<br><small class="muted">'+esc((e.verdict_raisons||[]).join(", "))+'</small>']}],
+ conversion:[["Morceau","Action","Avant → après","Risque grille"],function(e){var a=e.avant||{},b=e.apres||{};return [lien(e),esc(e.action),esc((a.format||"")+" "+(a.bits||"")+"b "+(a.frequence||"")+(a.extensible?" EXTENSIBLE":""))+(b.format?" → "+esc(b.format+" "+b.bits+"b "+b.frequence):""),esc(e.risque_grille||e.raison||"")+(e.alertes&&e.alertes.length?'<br><span class="c-mid">'+esc(e.alertes.join(" · "))+'</span>':'')]}],
+ doublons:[["Gagnant proposé","Perdant(s)","Pourquoi","Indices"],function(e){var g=e.gagnant;return ['<a href="#" onclick="detail(\''+esc(g.id)+'\');return false"><b>'+esc(g.artiste)+" — "+esc(g.titre)+'</b></a> '+pill(g.format+" · "+g.cues+" cues · "+g.playlists+" pl.")+'<br><span class="path">'+esc(g.chemin)+'</span>',e.perdants.map(function(p){return '<a href="#" onclick="detail(\''+esc(p.id)+'\');return false">'+esc(p.titre)+'</a> '+pill(p.format+" · "+p.cues+" cues · "+p.playlists+" pl.")+'<br><span class="path">'+esc(p.chemin)+'</span>'}).join("<br>"),esc(e.raisons_gagnant.join(", ")),esc(e.paires.map(function(p){return p.raisons.join(", ")}).join(" | "))]}],
+ genres:[["Morceau","Genre proposé","Label","Sources"],function(e){return [lien(e),'<b>'+esc(e.genre_propose||"non identifié")+'</b>'+(e.genre_actuel?' <small class="muted">(actuel : '+esc(e.genre_actuel)+')</small>':'')+(e.indice?' <small>(indice : '+esc(e.indice)+')</small>':''),esc(e.label_propose||""),esc((e.sources||[]).join(" · "))]}],
+ loudness:[["Morceau","Gain","Mesure","Détail"],function(e){return [lien(e),(e.gain_db>0?"+":"")+e.gain_db+" dB",(e.lufs||0).toFixed(1)+" LUFS · crête "+(e.crete_dbtp===null?"?":e.crete_dbtp.toFixed(1))+" dBTP",esc(e.explication)]}]};
+function lien(e){return '<a href="#" onclick="detail(\''+esc(e.cle)+'\');return false">'+esc(e.artiste)+" — "+esc(e.titre)+'</a>'}
+function verdict(v){var m={identique:"ok",compatible:"ok",decalage:"warn",reanalyse:"bad"},t={identique:"même fichier",compatible:"compatible",decalage:"vérifier le décalage",reanalyse:"nouvelle analyse"};return v?pill(t[v],m[v]):""}
+function dessinerPlan(){var p=CUR,pc=PCOLS[p.type]||[["Élément","Action","",""],function(e){return [esc(e.cle),esc(e.action),"",""]}];
+  var nch=p.elements.filter(function(e){return e.choix}).length,ex=p.execution||[];
+  var rep=ex.filter(function(x){return x.mode==="repetition"}).length,app=ex.filter(function(x){return x.mode==="appliquer"}).length;
+  var step=!p.validation?(nch?3:2):(app?6:(rep?5:4));  /* étape en cours ; les précédentes sont faites */
+  var h='<div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">'+esc(p.id)+'</h3><span class="spacer"></span><span class="muted">préparé le '+esc(p.cree_le)+' sur '+esc(p.machine)+'</span></div>';
+  h+='<div class="steps">'+["Relire","Cocher","Valider","Répéter","Appliquer"].map(function(s,i){return '<span class="'+(i+1<step?"done":(i+1===step?"cur":""))+'">'+(i+1)+'. '+s+'</span>'}).join("")+'</div>';
+  h+='<div class="muted" style="font-size:12.5px">'+Object.keys(p.resume||{}).map(function(k){return k.replace(/_/g," ")+' <b style="color:var(--txt)">'+esc(typeof p.resume[k]==="object"?JSON.stringify(p.resume[k]):p.resume[k])+'</b>'}).join(" · ")+'</div>';
+  if(p.parametres&&p.parametres.selection)h+='<div class="note info">Plan limité à une sélection de '+p.parametres.selection.length+' morceau(x).</div>';
+  if(p.source_bibliotheque==="xml")h+='<div class="note">Préparé depuis l\'export XML : l\'exécution demandera master.db.</div>';
+  h+='<div class="row" style="margin-top:8px"><button onclick="tout(true)">Tout cocher</button><button onclick="tout(false)">Tout décocher</button>'+
+   '<select onchange="PF=this.value;dessinerPlan()">'+[["tous","Tout afficher"],["choix","Cochés"],["non","Non cochés"],["bloque","Bloqués"],["doute","Doute ≥ 15 %"]].map(function(f){return '<option value="'+f[0]+'" '+(PF===f[0]?"selected":"")+'>'+f[1]+'</option>'}).join("")+'</select>'+
+   '<span class="spacer"></span><button class="prim" onclick="valider()">'+(p.validation?"Revalider":"Valider ("+nch+")")+'</button>'+
+   '<button onclick="executer(false)" '+(p.validation?"":"disabled")+'>Répétition</button><button class="danger" onclick="executer(true)" '+(p.validation?"":"disabled")+'>Appliquer</button></div></div>';
+  var els=p.elements.filter(function(e){if(PF==="choix")return e.choix;if(PF==="non")return !e.choix;if(PF==="bloque")return e.statut==="bloque";if(PF==="doute")return e.confiance!==undefined&&e.confiance<85;return true});
+  h+='<table><thead><tr><th class="nosort"></th><th class="nosort">Confiance</th>'+pc[0].map(function(x){return '<th class="nosort">'+x+'</th>'}).join("")+'</tr></thead><tbody>';
+  els.forEach(function(e){var c=pc[1](e);h+='<tr><td><input type="checkbox" data-k="'+esc(e.cle)+'" '+(e.choix?"checked":"")+' '+(e.statut==="bloque"?'disabled title="bloqué"':"")+' onchange="cocher(this)"></td><td>'+confc(e.confiance)+(e.statut==="bloque"?pill("bloqué","bad"):"")+'</td><td>'+c.join("</td><td>")+'</td></tr>'});
+  h+='</tbody></table>';
+  if(ex.length)h+='<h3>Exécutions</h3>'+ex.map(function(x){return '<div class="muted">'+esc(x.le)+' — '+esc(x.mode)+' : '+x.ok+' réussi(s), '+x.erreurs+' erreur(s)</div>'}).join("");
+  $("planview").innerHTML=h}
+function cocher(cb){api("/api/choix",{id:CUR.id,cles:[cb.getAttribute("data-k")],choix:cb.checked}).then(function(){ouvrirPlan(CUR.id,true)}).catch(err)}
+function tout(v){api("/api/choix",{id:CUR.id,cles:CUR.elements.filter(function(e){return e.statut!=="bloque"}).map(function(e){return e.cle}),choix:v}).then(function(){ouvrirPlan(CUR.id,true)}).catch(err)}
+function valider(){api("/api/valider",{id:CUR.id}).then(function(){vPlans()}).catch(err)}
 function executer(app){
-  if(app&&!confirm("Appliquer réellement ce plan ?\n\nRekordbox doit être complètement fermé, la synchro cloud et l'analyse automatique désactivées.\nUn instantané de master.db est pris avant ; chaque action reste annulable dans l'historique."))return;
-  api("/api/executer",{id:CUR.id,appliquer:app}).then(function(){$("s-taches").classList.add("open");suivre()}).catch(err)}
+  if(app&&!confirm("Appliquer réellement ce plan ?\n\n• Rekordbox complètement fermé\n• synchro cloud et analyse automatique désactivées\n\nUn instantané de master.db est pris avant ; chaque action reste annulable dans l'historique."))return;
+  api("/api/executer",{id:CUR.id,appliquer:app}).then(function(){openTasks();suivre(function(){etat();ouvrirPlan(CUR.id,true)})}).catch(err)}
 
-/* --- tâches --- */
-var timer=null;
-function suivre(){clearTimeout(timer);api("/api/taches").then(function(ts){
-  var busy=false;
-  $("taches").innerHTML=ts.map(function(t){if(t.etat==="en_cours")busy=true;
-    var res=t.resultat?'<div class="kv">'+esc(JSON.stringify(t.resultat).slice(0,400))+'</div>':"";
-    return '<div style="margin:6px 0"><b>'+esc(t.nom)+'</b> <span class="pill '+(t.etat==="erreur"?"bad":t.etat==="termine"?"ok":"warn")+'">'+esc(t.etat)+'</span>'+(t.erreur?' '+esc(t.erreur):'')+'<div class="log">'+esc(t.log.slice(-40).join("\n"))+'</div>'+res+'</div>'}).join("");
-  if(busy)timer=setTimeout(suivre,800);else{etat();plans();journalTab();if(CUR)voir(CUR.id)}
-})}
+/* ------------------------------------------------------------ tâches */
+var timer=null,onDone=null;
+function openTasks(){$("tasks").className="open"}
+function toggleTasks(){$("tasks").className=$("tasks").className?"":"open";suivre()}
+function suivre(cb){if(cb)onDone=cb;clearTimeout(timer);api("/api/taches").then(function(ts){
+  var busy=ts.filter(function(t){return t.etat==="en_cours"}).length;$("tcount").textContent=busy?"("+busy+")":"";
+  $("tasks").innerHTML='<span class="close" onclick="$(\'tasks\').className=\'\'">✕</span><b>Tâches</b>'+ts.slice(0,6).map(function(t){
+    return '<div style="margin:8px 0"><b>'+esc(t.nom)+'</b> '+pill(t.etat,t.etat==="erreur"?"bad":t.etat==="termine"?"ok":"warn")+(t.erreur?' <span class="c-lo">'+esc(t.erreur)+'</span>':'')+
+     (t.resultat&&t.resultat.plan?' <a href="#" onclick="ouvrirPlan(\''+esc(t.resultat.plan)+'\');return false">ouvrir le plan</a>':'')+
+     (t.resultat&&t.resultat.erreurs&&t.resultat.erreurs.length?'<div class="c-lo">'+esc(t.resultat.erreurs.join(" · "))+'</div>':'')+
+     '<div class="log">'+esc(t.log.slice(-30).join("\n"))+'</div></div>'}).join("")||'<p class="muted">Aucune tâche.</p>';
+  if(busy)timer=setTimeout(suivre,700);else{
+    var last=ts[0];if(last&&last.etat!=="erreur")timer=setTimeout(function(){$("tasks").className=""},2500);
+    if(onDone){var f=onDone;onDone=null;f(last)}}})}
+function tache(t){api("/api/tache",{type:t}).then(function(){openTasks();suivre(function(){render()})}).catch(err)}
 
-/* --- journal / quarantaine --- */
-function journalTab(){api("/api/journal").then(function(js){
-  var h='<tr><th>Quand</th><th>Action</th><th>Description</th><th></th></tr>';
-  js.forEach(function(e){h+='<tr><td>'+esc(e.le)+'<br><small class="path">'+esc(e.machine)+'</small></td><td>'+esc(e.action)+'</td><td>'+esc(e.description)+'</td><td>'+(e.annule_par?'<span class="pill">annulée</span>':(e.action==="annulation"?"":'<button onclick="annuler(\''+e.id+'\')">Annuler…</button>'))+'</td></tr>'});
-  $("journal").innerHTML=h;
-})
-api("/api/quarantaine").then(function(q){
-  var h='<tr><th>Date</th><th>Origine</th><th>Raison</th><th>Taille</th><th></th></tr>';
-  q.filter(function(x){return x.present}).reverse().forEach(function(x){
-    h+='<tr><td>'+esc(x.le)+'</td><td class="path">'+esc(x.origine)+'</td><td>'+esc(x.raison)+'</td><td>'+(x.taille/1e6).toFixed(1)+' Mo</td><td><button onclick=\'restaurer('+JSON.stringify(JSON.stringify(x))+')\'>Remettre</button><button class="danger" onclick=\'supprimer('+JSON.stringify(JSON.stringify(x))+')\'>Supprimer…</button></td></tr>'});
-  $("quar").innerHTML=h;
-})}
+/* ------------------------------------------------------------ journal / quarantaine */
+function vJournal(){$("main").innerHTML='<h2>Historique</h2><p class="lead">Chaque action appliquée, avec son opération inverse. « Annuler » montre d\'abord ce qui sera fait.</p><div id="jt">…</div>';
+  api("/api/journal").then(function(js){var h='<table><thead><tr><th class="nosort">Quand</th><th class="nosort">Action</th><th class="nosort">Description</th><th class="nosort"></th></tr></thead><tbody>';
+    js.forEach(function(e){h+='<tr><td>'+esc(e.le)+'<br><small class="muted">'+esc(e.machine)+'</small></td><td>'+esc(e.action)+'</td><td>'+esc(e.description)+(e.plan?'<br><a href="#" class="muted" onclick="ouvrirPlan(\''+esc(e.plan)+'\');return false">'+esc(e.plan)+'</a>':'')+'</td><td>'+(e.annule_par?pill("annulée"):(e.action==="annulation"?"":'<button class="small" onclick="annuler(\''+e.id+'\')">Annuler…</button>'))+'</td></tr>'});
+    $("jt").innerHTML=js.length?h+'</tbody></table>':'<p class="muted">Rien encore.</p>'})}
 function annuler(id){api("/api/annuler",{id:id,appliquer:false}).then(function(r){
-  if(confirm("Annuler cette action ?\n\n- "+r.etapes.join("\n- ")+"\n\nRekordbox doit être fermé."))
-    api("/api/annuler",{id:id,appliquer:true}).then(function(){journalTab();etat()}).catch(err)}).catch(err)}
-function restaurer(s){var x=JSON.parse(s);api("/api/quarantaine",{action:"restaurer",quarantaine:x.quarantaine,origine:x.origine}).then(journalTab).catch(err)}
-function supprimer(s){var x=JSON.parse(s);var name=x.quarantaine.split("/").pop();
-  var c=prompt("Suppression DÉFINITIVE de :\n"+x.quarantaine+"\n\nTapez le nom exact du fichier pour confirmer :");
-  if(c===null)return;api("/api/quarantaine",{action:"supprimer",quarantaine:x.quarantaine,confirmation:c}).then(journalTab).catch(err)}
+  if(confirm("Annuler cette action ?\n\n- "+r.etapes.join("\n- ")+"\n\nRekordbox doit être fermé."))api("/api/annuler",{id:id,appliquer:true}).then(function(){vJournal();etat()}).catch(err)}).catch(err)}
+var QL=[];
+function vQuar(){$("main").innerHTML='<h2>Quarantaine</h2><p class="lead">Les fichiers remplacés ou écartés sont mis de côté sur la clé (simple renommage, aucun octet consommé). Seule la suppression ici, avec le nom du fichier à retaper, les efface.</p><div id="qt">…</div>';
+  api("/api/quarantaine").then(function(q){QL=q.filter(function(x){return x.present}).reverse();var tot=0;QL.forEach(function(x){tot+=x.taille||0});
+    var h='<p class="muted">'+QL.length+' fichier(s), '+(tot/1e9).toFixed(2)+' Go</p><table><thead><tr><th class="nosort">Date</th><th class="nosort">Origine</th><th class="nosort">Raison</th><th class="nosort">Taille</th><th class="nosort"></th></tr></thead><tbody>';
+    QL.forEach(function(x,i){h+='<tr><td>'+esc(x.le)+'</td><td class="path">'+esc(x.origine)+'</td><td>'+esc(x.raison)+'</td><td>'+((x.taille||0)/1e6).toFixed(1)+' Mo</td><td><button class="small" onclick="restaurer('+i+')">Remettre</button><button class="small danger" onclick="supprimer('+i+')">Supprimer…</button></td></tr>'});
+    $("qt").innerHTML=QL.length?h+'</tbody></table>':'<p class="muted">Vide.</p>'}).catch(function(e){$("qt").textContent=e.message})}
+function restaurer(i){var x=QL[i];api("/api/quarantaine",{action:"restaurer",quarantaine:x.quarantaine,origine:x.origine}).then(vQuar).catch(err)}
+function supprimer(i){var x=QL[i],c=prompt("Suppression DÉFINITIVE de :\n"+x.quarantaine+"\n\nTapez le nom exact du fichier pour confirmer :");
+  if(c===null)return;api("/api/quarantaine",{action:"supprimer",quarantaine:x.quarantaine,confirmation:c}).then(vQuar).catch(err)}
 
-etat();plans();journalTab();suivre();
+/* ------------------------------------------------------------ réglages */
+function vReglages(){api("/api/reglages").then(function(r){SCHEMA=r.schema;var v=r.valeurs,groups={};
+  r.schema.forEach(function(s){(groups[s.groupe]=groups[s.groupe]||[]).push(s)});
+  var h='<h2>Réglages</h2><p class="lead">Enregistrés dans data/config.json, sur la clé : les deux Mac les partagent. Chaque champ s\'enregistre dès qu\'on le quitte.</p>';
+  Object.keys(groups).forEach(function(g){h+='<div class="card"><b>'+esc(g)+'</b>';groups[g].forEach(function(s){var val=v[s.cle],id="cfg-"+s.cle;
+    h+='<label class="opt"><span class="t">'+esc(s.libelle)+' <span class="muted" style="font-size:11px">'+esc(s.cle)+'</span></span>';
+    if(s.type==="booleen")h+='<input type="checkbox" id="'+id+'" '+(val?"checked":"")+' onchange="saveCfg(\''+s.cle+'\',this.checked)"> activé';
+    else if(s.type==="choix")h+='<select id="'+id+'" onchange="saveCfg(\''+s.cle+'\',this.value)">'+s.choix.map(function(c){return '<option value="'+c[0]+'" '+(val===c[0]?"selected":"")+'>'+esc(c[1])+'</option>'}).join("")+'</select>';
+    else if(s.type==="json")h+='<input id="'+id+'" size="60" value="'+esc(JSON.stringify(val===undefined?{}:val))+'" onchange="saveJson(\''+s.cle+'\',this)">';
+    else h+='<input id="'+id+'" '+(s.type==="nombre"?'type="number" step="0.1" style="width:100px"':'size="60"')+' value="'+esc(val===null||val===undefined?"":val)+'" onchange="saveCfg(\''+s.cle+'\',this.value)">';
+    h+='<span class="h">'+esc(s.aide)+'</span></label>'});h+='</div>'});
+  $("main").innerHTML=h}).catch(err)}
+function saveCfg(k,v){var o={};o[k]=v;api("/api/config",o).then(function(){flash(k);etat()}).catch(err)}
+function saveJson(k,el){try{JSON.parse(el.value||"{}")}catch(e){el.style.borderColor="var(--bad)";return alert("JSON invalide : "+e.message)}el.style.borderColor="";saveCfg(k,el.value)}
+function flash(k){var e=$("cfg-"+k);if(e){e.style.borderColor="var(--ok)";setTimeout(function(){e.style.borderColor=""},900)}}
+
+/* ------------------------------------------------------------ environnement */
+var NIV=[["0","Python 3.9","Recherche, collection, playlists, doublons, genres locaux, préparation et relecture des plans."],["1","+ sqlcipher3 (ou export XML)","Lecture/écriture de master.db : exécuter relocalisation, doublons, genres."],["2","+ ffmpeg","Conversion, niveau sonore, mesure de décalage."],["3","+ réseau","Discogs, Bandcamp, MusicBrainz."]];
+function vEnv(){api("/api/capacites").then(function(c){var d=c.details,e=S.etat||{};
+  var h='<h2>Environnement</h2><p class="lead">Ce que cette machine sait faire. Un plan préparé ici peut être exécuté sur une autre machine plus équipée : les plans vivent sur la clé.</p>';
+  h+='<div class="card"><b>Niveau '+c.niveau+'</b><table style="margin-top:8px">'+NIV.map(function(n,i){return '<tr><td>'+(i<=c.niveau?pill("disponible","ok"):pill("absent"))+'</td><td><b>'+n[0]+'</b> '+esc(n[1])+'</td><td class="muted">'+esc(n[2])+'</td></tr>'}).join("")+'</table></div>';
+  h+='<div class="card"><b>Outils</b><table style="margin-top:8px"><tr><th class="nosort">Outil</th><th class="nosort">Préparer</th><th class="nosort">Exécuter</th></tr>'+c.outils.map(function(o){return '<tr><td>'+esc(o.nom)+'</td><td>'+(o.preparable?pill("oui","ok"):pill("non","bad"))+'</td><td>'+(o.executable?pill("oui","ok"):pill("niveau "+o.niveau_exec+" requis","warn"))+'</td></tr>'}).join("")+'</table></div>';
+  h+='<div class="card"><div class="kv">'+kv("Machine",e.machine)+kv("Python",d.python)+kv("sqlcipher3",d.sqlcipher3?"oui":"non")+kv("pyrekordbox",d.pyrekordbox?"oui":"non")+kv("ffmpeg",d.ffmpeg||"absent")+kv("fpcalc",d.fpcalc||"absent")+kv("Base Rekordbox",e.master_db||"non trouvée")+kv("Base accessible",c.base_accessible?"oui":"non")+kv("Rekordbox ouvert",e.rekordbox_ouvert?"OUI":"non")+kv("Données",e.data)+'</div>'+
+   '<div style="margin-top:10px"><button onclick="tache(\'doctor\')">Diagnostic complet</button><button onclick="tache(\'recon\')">Audit de la collection</button></div></div>';
+  $("main").innerHTML=h}).catch(err)}
+
+/* ------------------------------------------------------------ démarrage */
+api("/api/reglages").then(function(r){SCHEMA=r.schema});
+var v0="tableau";try{v0=localStorage.getItem("rbt-vue")||"tableau"}catch(e){}
+etat().then(function(){go(v0)});
+api("/api/plans").then(function(ps){$("n-plans").textContent=ps.filter(function(p){return !p.valide}).length||""});
+api("/api/playlists").then(function(ps){$("n-pl").textContent=ps.filter(function(p){return p.type!=="dossier"}).length}).catch(function(){});
+suivre();
 </script>
 </body>
 </html>

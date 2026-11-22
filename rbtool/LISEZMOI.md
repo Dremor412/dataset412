@@ -56,16 +56,40 @@ Le dossier `data/` (plans, fiches, journal, cache, instantanés) vit **à côté
 de l'outil, sur la clé** : les deux Mac partagent tout. On peut préparer un
 plan dans le train sur le Mac Mojave et l'exécuter le soir sur l'autre.
 
-## Usage
+## L'interface
 
-Interface : `python3 rbt.py serveur` (ou `./creer_app.sh` pour fabriquer
-`RB Toolkit.app`). En ligne de commande :
+`python3 rbt.py serveur` ouvre l'interface dans le navigateur (ou
+`./creer_app.sh` pour fabriquer `RB Toolkit.app`, lancée d'un double-clic).
+Tout se fait à la demande, rien ne part sans plan validé.
+
+![Playlists et fiche d'un morceau](docs/images/playlists.png)
+
+| Écran | Ce qu'on y voit et fait |
+|---|---|
+| **Tableau de bord** | Morceaux, manquants, sans genre/label/cue, formats, genres et labels les plus présents, lisibilité sur platine (après audit), plans en attente. Chaque case ouvre la liste correspondante. |
+| **Collection** | Recherche instantanée, filtres en un clic (Manquants, Sans genre, MP3, Hors Rekordbox…), tri par colonne, cases à cocher pour constituer une sélection. |
+| **Playlists** | L'arborescence de Rekordbox (dossiers, listes, listes intelligentes), les morceaux dans l'ordre avec leur position, les manquants en rouge. « Sélectionner la playlist », « Convertir », « Relocaliser les manquants » en un clic. |
+| **Fiche d'un morceau** (clic sur une ligne) | Tout ce que Rekordbox sait (genre, label, BPM, tonalité, note, couleur, commentaire, My Tags), cues avec positions, résumé de la grille, playlists et positions, fichier réel (format, fréquence, bits, en-tête EXTENSIBLE, retard d'encodeur, tags embarqués), verdict platine, emplacements connus. Boutons pour agir sur ce seul morceau. |
+| **Outils** | Pour chaque outil : ce qu'il fait, **la portée** (toute la collection, la sélection, ou une playlist), **tous ses paramètres** avec leur explication, et la liste exacte de ce qui sera modifié à l'exécution. |
+| **Plans** | Étapes Relire → Cocher → Valider → Répéter → Appliquer, filtres (cochés, bloqués, douteux), confiance par ligne, lien vers la fiche de chaque morceau. |
+| **Historique / Quarantaine** | Chaque action avec son annulation (précédée d'un aperçu) ; fichiers mis de côté, à remettre ou à supprimer définitivement. |
+| **Réglages** | Chaque paramètre de `data/config.json` en formulaire, groupé, typé et expliqué ; enregistré dès qu'on quitte le champ. |
+| **Environnement** | Niveau de capacité, outils disponibles pour préparer et pour exécuter sur cette machine, diagnostic et audit en un clic. |
+
+La barre de sélection, en bas, suit dans tous les écrans : on coche des
+morceaux dans la collection ou une playlist, puis « Convertir », « Niveau
+sonore », « Genres », « Doublons » ou « Relocaliser » prépare un plan limité
+à ces morceaux.
+
+## Ligne de commande
+
+Tout ce que fait l'interface existe aussi en ligne de commande :
 
 ```bash
 python3 rbt.py config volume=/Volumes/MA_CLE dossier_musique=/Volumes/MA_CLE/Musique
 python3 rbt.py lire                       # lit la collection, enregistre l'instantané
 python3 rbt.py recon                      # audit : FileType, part de MP3, fréquences, CDJ
-python3 rbt.py chercher hessle 128        # recherche ; aussi : manquant, hors:rb, bpm:124-128
+python3 rbt.py chercher hessle 128        # aussi : manquant, hors:rb, sans:genre, playlist:"set a"
 python3 rbt.py fiches                     # photographie chaque morceau (data/fiches/)
 python3 rbt.py relocaliser                # -> plan
 python3 rbt.py convertir                  # -> plan

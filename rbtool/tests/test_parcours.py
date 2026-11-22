@@ -229,6 +229,31 @@ class Parcours(unittest.TestCase):
         self.assertEqual(r["erreurs"], [])
         self.assertEqual(self.content("103")[0].endswith(".mp3"), True)  # répétition : rien ne bouge
 
+    def test_11_api_interface(self):
+        from rbt import server
+        server._reset()
+        t = server.act_tableau({})
+        self.assertEqual(t["manquants"], 5)
+        pls = server.act_playlists({})
+        names = {p["nom"]: p for p in pls}
+        self.assertEqual(names["Set A"]["morceaux"], 2)
+        pl = server.act_playlist({"id": [names["Set A"]["id"]]})
+        self.assertEqual([m["position"] for m in pl["morceaux"]], [1, 2])
+        m = server.act_morceau({"id": ["101"]})
+        self.assertEqual(len(m["cues"]), 2)
+        self.assertTrue(m["grille"]["n"] > 0)
+        self.assertIn("cdj", m)
+        c = server.act_collection({"q": ["sans:genre"], "tri": ["title"]})
+        self.assertTrue(all(not x["genre"] for x in c["morceaux"]))
+        c = server.act_collection({"q": ['playlist:"set a"']})
+        self.assertEqual(c["total"], 2)
+        r = server.act_reglages({})
+        self.assertEqual({d["cle"] for d in r["schema"]}, set(config.DEFAULTS))
+        with self.assertRaises(ValueError):
+            server.post_config({"inconnu": 1})
+        caps = server.act_capacites({})
+        self.assertTrue(caps["base_accessible"])
+
     def test_9_recon_xml_et_decalage(self):
         from rbt import recon
         lib = self.lib()

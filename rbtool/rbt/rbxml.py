@@ -76,19 +76,24 @@ def read_xml(path):
     playlists = {}
     plist = []
 
-    def walk(node, prefix):
-        for n in node.findall("NODE"):
+    def walk(node, prefix, parent):
+        for i, n in enumerate(node.findall("NODE")):
             name = n.get("Name", "")
+            if name == "ROOT" and parent is None and not prefix:
+                walk(n, "", None)
+                continue
             full = (prefix + " / " if prefix else "") + name
-            if n.get("Type") == "1":
-                plist.append({"id": full, "name": full, "attribute": 0})
-                for i, tk in enumerate(n.findall("TRACK")):
+            is_list = n.get("Type") == "1"
+            plist.append({"id": full, "name": full, "nom": name, "attribute": 0 if is_list else 1,
+                          "type": "playlist" if is_list else "dossier", "seq": i, "parent": parent})
+            if is_list:
+                for j, tk in enumerate(n.findall("TRACK")):
                     playlists.setdefault(tk.get("Key"), []).append(
-                        {"playlist": full, "playlist_id": full, "position": i + 1})
+                        {"playlist": full, "playlist_id": full, "position": j + 1})
             else:
-                walk(n, full if name != "ROOT" else "")
+                walk(n, full, full)
 
     pl = root.find("PLAYLISTS")
     if pl is not None:
-        walk(pl, "")
+        walk(pl, "", None)
     return tracks, cues, playlists, plist

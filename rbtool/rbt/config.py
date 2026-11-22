@@ -35,6 +35,47 @@ DEFAULTS = {
 }
 
 
+# Description de chaque réglage, pour l'interface : groupe, libellé, type,
+# choix possibles, explication. Le type « chemin » propose un dossier/fichier.
+SCHEMA = [
+    {"cle": "volume", "groupe": "Emplacements", "libelle": "Clé de stockage", "type": "chemin",
+     "aide": "Racine de la clé qui contient la musique (ex. /Volumes/MUSIQUE). La quarantaine y est créée."},
+    {"cle": "dossier_musique", "groupe": "Emplacements", "libelle": "Dossier à indexer", "type": "chemin",
+     "aide": "Dossier parcouru pour la recherche et la relocalisation. Vide : toute la clé."},
+    {"cle": "rekordbox_dir", "groupe": "Emplacements", "libelle": "Dossier Rekordbox", "type": "chemin",
+     "aide": "Vide : détection automatique (~/Library/Pioneer/rekordbox)."},
+    {"cle": "master_db", "groupe": "Emplacements", "libelle": "Base master.db", "type": "chemin",
+     "aide": "Vide : <dossier Rekordbox>/master.db."},
+    {"cle": "xml", "groupe": "Emplacements", "libelle": "Export XML (repli)", "type": "chemin",
+     "aide": "Fichier exporté par Rekordbox (Fichier > Exporter la collection au format xml). "
+             "Utilisé quand master.db est illisible (sqlcipher3 absent, Rekordbox 5)."},
+    {"cle": "profil_conversion", "groupe": "Conversion", "libelle": "Profil par défaut", "type": "choix",
+     "choix": [["universel", "Universel — WAV 16/24 bits, 44,1/48 kHz, lu partout"],
+               ["legacy", "Legacy — WAV 16 bits 44,1 kHz forcé (vieilles platines)"],
+               ["aiff", "AIFF — même audio, tags mieux affichés"],
+               ["archive", "Archive — FLAC (stockage, pas pour la clé de mix)"]],
+     "aide": "Format de sortie proposé par les plans de conversion."},
+    {"cle": "mode_gapless", "groupe": "Conversion", "libelle": "Retard d'encodeur MP3/AAC", "type": "json",
+     "aide": "{\"mp3\": \"ffmpeg\"} retire le retard d'encodeur (≈ 25 ms), {\"mp3\": \"brut\"} le garde. "
+             "Se détermine au test d'étalonnage."},
+    {"cle": "decalages_ms", "groupe": "Conversion", "libelle": "Correction supplémentaire (ms)", "type": "json",
+     "aide": "Translation appliquée aux cues et à la grille par type de source, ex. {\"mp3\": -3}. 0 par défaut."},
+    {"cle": "decalage_mesure", "groupe": "Conversion", "libelle": "Étalonnage fait", "type": "json",
+     "aide": "{\"mp3\": true} débloque la conversion des MP3 une fois l'étalonnage validé."},
+    {"cle": "cible_lufs", "groupe": "Niveau sonore", "libelle": "Cible (LUFS)", "type": "texte",
+     "aide": "« auto » = médiane de la collection, ou une valeur comme -10."},
+    {"cle": "plafond_dbtp", "groupe": "Niveau sonore", "libelle": "Plafond de crête (dBTP)", "type": "nombre",
+     "aide": "Un gain positif n'amène jamais la crête vraie au-dessus. -1 recommandé."},
+    {"cle": "fiches_a_cote", "groupe": "Fiches", "libelle": "Fiche à côté de chaque fichier", "type": "booleen",
+     "aide": "Écrit aussi <audio>.rbt.json à côté du fichier audio (comme les .asd d'Ableton)."},
+    {"cle": "jetons", "groupe": "Web", "libelle": "Jetons d'API", "type": "json",
+     "aide": "{\"discogs\": \"...\"} — jeton gratuit sur discogs.com/settings/developers. Facultatif."},
+    {"cle": "ecriture_validee", "groupe": "Sécurité", "libelle": "Test d'écriture validé", "type": "booleen",
+     "aide": "Tant que c'est faux, 10 morceaux au plus par plan appliqué. À cocher seulement après "
+             "le test de l'étape 3 (PASSATION.md)."},
+]
+
+
 def app_root():
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
