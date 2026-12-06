@@ -3,3 +3,10 @@ __pycache__/
 .DS_Store
 mims-studio/tests/captures/
 node_modules/
+
+# timestretch : artefacts de build et sorties de test
+timestretch/build/
+timestretch/max/tsstretch~/build/
+timestretch/tests/out/
+*.o
+*.a

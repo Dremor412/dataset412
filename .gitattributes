@@ -6,3 +6,6 @@ mi-gen-lib/migen-integrated.genexpr linguist-vendored=true
 mi-gen-lib/migen-proxies.genexpr linguist-vendored=true
 *.genexpr linguist-language=JavaScript
 mims-studio/tests/fichiers/** linguist-vendored=true
+
+# timestretch : Rubber Band et Bungee sont du code tiers vendorisé
+timestretch/vendor/** linguist-vendored=true
